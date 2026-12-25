@@ -1,0 +1,268 @@
+{
+   "box-of-happiness" : {
+      "image" : "assets/box-of-happiness-hero.jpg",
+      "imageAlt" : "Relawan menyerahkan satu boks bahan pokok kepada seorang ibu yang menggendong anaknya",
+      "imageCaption" : "Ilustrasi Box of Happiness: satu paket bahan pokok diserahkan untuk satu keluarga.",
+      "promises" : [
+         {
+            "text" : "Paket bahan pokok dihitung lengkap untuk kebutuhan satu keluarga: beras, minyak, gula, dan lauk pendamping.",
+            "title" : "Satu boks, satu keluarga."
+         },
+         {
+            "text" : "Bahan pokok mentah memberi keluarga kebebasan memasak sesuai kebiasaan dan kebutuhan gizi anak-anaknya.",
+            "title" : "Keluarga tetap bisa memilih."
+         },
+         {
+            "text" : "Penerima didata dan diverifikasi bersama pengurus setempat agar paket sampai ke keluarga yang paling membutuhkan.",
+            "title" : "Penyaluran yang terukur."
+         }
+      ]
+   },
+   "daily-needs" : {
+      "image" : "assets/gaza-daily-needs-hero.jpg",
+      "imageAlt" : "Relawan menyajikan porsi makan hangat dari dapur umum kepada keluarga pengungsi di kamp tenda",
+      "imageCaption" : "Ilustrasi Daily Needs & Food Assistance: dapur umum menyajikan porsi hangat untuk keluarga pengungsi Gaza.",
+      "promises" : [
+         {
+            "text" : "Hot meals dari dapur umum bisa langsung dimakan warga yang tidak lagi punya dapur atau bahan bakar.",
+            "title" : "Hangat dan siap santap."
+         },
+         {
+            "text" : "Dapur massal di kamp dikelola bersama relawan lokal, menjaga porsi bergizi, halal, dan tepat sasaran.",
+            "title" : "Dapur yang berbasis warga."
+         },
+         {
+            "text" : "Paket bahan pokok memberi pilihan bagi keluarga yang masih bisa memasak sendiri di tempat tinggalnya.",
+            "title" : "Stok untuk keluarga."
+         }
+      ]
+   },
+   "education-child-development" : {
+      "image" : "assets/khafalah-for-yatim-hero.jpg",
+      "imageAlt" : "Ibu dan dua anaknya menerima tas sekolah dan paket bahan pokok dari relawan",
+      "imageCaption" : "Ilustrasi Education & Child Development: kafalah dan paket sekolah untuk anak-anak Gaza.",
+      "promises" : [
+         {
+            "text" : "Kafalah tunai membantu keluarga pengasuh memenuhi pangan, tempat tinggal, dan kebutuhan harian anak.",
+            "title" : "Kebutuhan dasar terpenuhi."
+         },
+         {
+            "text" : "Paket sekolah dan perlengkapan belajar dijaga agar anak yatim Gaza tidak berhenti sekolah.",
+            "title" : "Pendidikan tidak putus."
+         },
+         {
+            "text" : "Guru, pengurus kamp, dan relawan mendampingi tumbuh kembang anak sejak awal hingga mandiri.",
+            "title" : "Didampingi, bukan sekadar dibantu."
+         }
+      ]
+   },
+   "ekspedisi-100-kubah" : {
+      "image" : "assets/ekspedisi-100-kubah-hero.jpg",
+      "imageAlt" : "Warga dan relawan bergotong royong mengecat kubah masjid desa",
+      "imageCaption" : "Ilustrasi Ekspedisi 100 Kubah: warga bergotong royong merenovasi masjid pelosok.",
+      "promises" : [
+         {
+            "text" : "Renovasi dan pembangunan masjid serta musala di daerah pelosok, dilengkapi alat ibadah yang dibutuhkan warga.",
+            "title" : "Rumah ibadah yang layak."
+         },
+         {
+            "text" : "Penerangan dan energi bersih membuat rumah ibadah berfungsi penuh — untuk salat, mengaji, dan kegiatan warga.",
+            "title" : "Energi bersih ikut masuk."
+         },
+         {
+            "text" : "Pekerjaan dikerjakan bersama pengurus dan warga setempat dengan bahan yang tersedia di daerahnya.",
+            "title" : "Gotong royong komunitas."
+         }
+      ]
+   },
+   "gaza-recovery" : {
+      "image" : "assets/gaza-hope-village-hero.jpg",
+      "imageAlt" : "Keluarga berjalan memasuki rumah baru mereka di kawasan hunian yang baru dibangun",
+      "imageCaption" : "Ilustrasi Gaza Recovery & Reconstruction: hunian layak, sekolah, masjid, dan infrastruktur dasar.",
+      "promises" : [
+         {
+            "text" : "Perkampungan sementara yang aman dan kering dibangun bertahap untuk keluarga pengungsi Gaza.",
+            "title" : "Hunian yang layak."
+         },
+         {
+            "text" : "Air, penerangan, sekolah, dan masjid dibangun bersama hunian agar kehidupan warga bisa berjalan lagi.",
+            "title" : "Fasilitas dasar menyatu."
+         },
+         {
+            "text" : "Warga terlibat merancang dan merawat kawasannya sejak awal, sehingga hunian terasa seperti rumah.",
+            "title" : "Dikelola komunitas."
+         }
+      ]
+   },
+   "health" : {
+      "image" : "assets/health-hero.jpg",
+      "imageAlt" : "Kader kesehatan memeriksa tekanan darah seorang warga lanjut usia dalam pemeriksaan gratis di balai warga",
+      "imageCaption" : "Ilustrasi Health: kader kesehatan memeriksa tekanan darah warga di balai warga.",
+      "promises" : [
+         {
+            "text" : "Skrining gratis menjangkau warga di tempat mereka berkumpul — balai warga, sekolah, rumah ibadah — agar penyakit terdeteksi lebih awal.",
+            "title" : "Cegah sebelum sakit."
+         },
+         {
+            "text" : "Pasien dan keluarganya ditemani melewati masa pengobatan, bukan dilepas di tengah jalan, sehingga biaya keluarga tidak jatuh miskin.",
+            "title" : "Dampingi saat sulit."
+         },
+         {
+            "text" : "Kader kesehatan lokal dilatih memantau dan mengedukasi warga, supaya layanan tetap berjalan setelah program selesai.",
+            "title" : "Kader yang melanjutkan."
+         }
+      ]
+   },
+   "lentera-indonesia" : {
+      "image" : "assets/lentera-indonesia-hero.jpg",
+      "imageAlt" : "Guru dan siswa berseragam membuka tas dan buku baru di ruang kelas yang baru direnovasi",
+      "imageCaption" : "Ilustrasi Lentera Indonesia: ruang kelas baru dan paket belajar untuk anak sekolah.",
+      "promises" : [
+         {
+            "text" : "Renovasi ruang kelas dan fasilitas sekolah mengembalikan tempat belajar yang layak bagi anak-anak di daerah terbatas.",
+            "title" : "Ruang belajar yang aman."
+         },
+         {
+            "text" : "Buku, alat tulis, dan perlengkapan sekolah dibagikan agar tidak ada anak yang berhenti belajar karena biaya.",
+            "title" : "Paket belajar lengkap."
+         },
+         {
+            "text" : "Sekolah tetap terawat karena pengelolaannya melibatkan guru, komite, dan orang tua murid.",
+            "title" : "Dirawat setelah selesai."
+         }
+      ]
+   },
+   "lingkungan" : {
+      "image" : "assets/lingkungan-hero.jpg",
+      "imageAlt" : "Relawan muda menanam bibit mangrove di pesisir sementara warga memilah sampah di bank sampah",
+      "imageCaption" : "Ilustrasi Lingkungan: penanaman mangrove dan pemilahan sampah di bank sampah warga.",
+      "promises" : [
+         {
+            "text" : "Mangrove dan pohon menjaga garis pantai, sumber air, dan udara — prasyarat hidup bagi nelayan, petani, dan warga pesisir.",
+            "title" : "Merawat ekosistem yang menopang."
+         },
+         {
+            "text" : "Bank sampah mengubah sampah terpilah menjadi tabungan dan bahan baku, sekaligus mengurangi beban tempat pembuangan akhir.",
+            "title" : "Sampah menjadi nilai."
+         },
+         {
+            "text" : "Setiap aksi dimulai dan dikelola warga sendiri: penanam, pemilah, dan penerima manfaat pertama adalah orang-orang di sekitarnya.",
+            "title" : "Warga sebagai penjaga pertama."
+         }
+      ]
+   },
+   "medical-support" : {
+      "image" : "assets/gaza-medical-hero.jpg",
+      "imageAlt" : "Dokter memeriksa seorang anak di klinik sementara kamp pengungsian sementara ibunya mendampingi",
+      "imageCaption" : "Ilustrasi Medical & Disability Support: pemeriksaan anak di klinik sementara kamp pengungsian.",
+      "promises" : [
+         {
+            "text" : "Klinik sementara membawa pemeriksaan dan pengobatan dasar lebih dekat ke pengungsi.",
+            "title" : "Pertolongan datang ke kamp."
+         },
+         {
+            "text" : "Operasi, kaki palsu, kursi roda, dan tongkat membantu korban kembali menjalani hidup.",
+            "title" : "Pemulihan yang mengembalikan fungsi."
+         },
+         {
+            "text" : "Alat bantu diberikan sesuai kebutuhan, bukan sekadar bantuan seragam untuk semua.",
+            "title" : "Martabat penyandang disabilitas."
+         }
+      ]
+   },
+   "operasi-makan-gratis" : {
+      "image" : "assets/operasi-makan-gratis-hero.jpg",
+      "imageAlt" : "Relawan mengemas kotak nasi bergizi di dapur komunitas dan menyerahkannya kepada seorang anak sekolah",
+      "imageCaption" : "Ilustrasi Operasi Makan Gratis: dapur komunitas menyiapkan porsi bergizi setiap hari.",
+      "promises" : [
+         {
+            "text" : "Bukan bantuan sekali kirim: dapur komunitas menyiapkan porsi hangat secara rutin bagi anak, lansia, pekerja harian, dan keluarga terdampak krisis.",
+            "title" : "Satu porsi, setiap hari."
+         },
+         {
+            "text" : "Menu disusun agar porsi yang dibagikan benar-benar memenuhi kebutuhan gizi dasar, bukan sekadar mengenyangkan.",
+            "title" : "Gizi yang layak."
+         },
+         {
+            "text" : "Bahan dibeli dari pemasok lokal dan diolah bersama relawan, sehingga dapur menjadi titik temu sosial antarwarga.",
+            "title" : "Dapur milik warga."
+         }
+      ]
+   },
+   "quran-for-peace" : {
+      "image" : "assets/quran-for-peace-hero.jpg",
+      "imageAlt" : "Relawan menyerahkan Al-Qur'an baru kepada dua siswa madrasah",
+      "imageCaption" : "Ilustrasi Quran for Peace: distribusi Al-Qur'an ke sekolah, pesantren, dan rumah ibadah.",
+      "promises" : [
+         {
+            "text" : "Distribusi Al-Qur'an menjangkau sekolah, pesantren, masjid, dan keluarga di daerah yang sulit diakses.",
+            "title" : "Sampai ke pelosok."
+         },
+         {
+            "text" : "Setiap titik menerima mushaf berkualitas sesuai standar, dalam jumlah yang sesuai kebutuhan penerima.",
+            "title" : "Mushaf yang layak."
+         },
+         {
+            "text" : "Penyaluran dilakukan bersama majelis dan pengajar setempat agar Al-Qur'an benar-benar dibaca dan dipelajari.",
+            "title" : "Terpakai, bukan tersimpan."
+         }
+      ]
+   },
+   "wash" : {
+      "image" : "assets/wash-hero.jpg",
+      "imageAlt" : "Warga mengisi jerikan dari keran sumur bor komunitas sementara dua anak mencuci tangan di tempat cuci tangan sederhana",
+      "imageCaption" : "Ilustrasi WASH: sumur bor warga, air bersih mengalir, dan kebiasaan cuci tangan.",
+      "promises" : [
+         {
+            "text" : "Sumur bor, pipanisasi, dan water center dibangun sebagai sumber air utama komunitas — bukan pasokan sekali habis.",
+            "title" : "Air yang mengalir, bukan bantuan sesaat."
+         },
+         {
+            "text" : "MCK, filter air, dan kebiasaan cuci tangan melengkapi air bersih agar penyakit menular benar-benar turun.",
+            "title" : "Sanitasi di rumah dan sekolah."
+         },
+         {
+            "text" : "Kelompok pengelola air dilatih merawat fasilitas dan mengatur iuran, sehingga layanan berlanjut tanpa bergantung pada pendamping.",
+            "title" : "Dikelola warga sendiri."
+         }
+      ]
+   },
+   "water-access" : {
+      "image" : "assets/water-hero.jpg",
+      "imageAlt" : "Keluarga mengisi wadah air bersih dari keran tangki air komunitas",
+      "imageCaption" : "Ilustrasi Water & Clean Water Access: warga mengisi air bersih dari tangki dan sumur bor komunitas.",
+      "promises" : [
+         {
+            "text" : "Tangki dan sumur menyediakan air yang aman untuk minum, memasak, dan sanitasi keluarga.",
+            "title" : "Air yang layak, bukan sekadar ada."
+         },
+         {
+            "text" : "Sumur bor dengan fasilitas distribusi dikelola warga dan mitra lokal, menjadi sumber air jangka panjang.",
+            "title" : "Bertahan setelah krisis."
+         },
+         {
+            "text" : "Air bersih membuka jalan bagi kesehatan, dapur keluarga, sekolah, dan usaha kecil di komunitas terdampak konflik.",
+            "title" : "Pintu pemulihan."
+         }
+      ]
+   },
+   "winter-shelter" : {
+      "image" : "assets/gaza-winter-shelter-hero.jpg",
+      "imageAlt" : "Relawan menyerahkan selimut dan jaket hangat kepada keluarga pengungsi di depan tenda kamp",
+      "imageCaption" : "Ilustrasi Winter & Emergency Shelter Support: selimut dan jaket hangat diserahkan di kamp tenda.",
+      "promises" : [
+         {
+            "text" : "Jaket dan selimut mengurangi risiko penyakit akibat suhu dingin, terutama bagi bayi dan lansia.",
+            "title" : "Lapisan kehangatan."
+         },
+         {
+            "text" : "Tenda hadir lengkap dengan kasur, selimut, dan tikar agar keluarga bisa beristirahat dengan aman.",
+            "title" : "Hunian darurat layak."
+         },
+         {
+            "text" : "Distribusi mengikuti data keluarga rentan di kamp, sebelum dan selama musim dingin berlangsung.",
+            "title" : "Tepat waktu dan tepat orang."
+         }
+      ]
+   }
+}

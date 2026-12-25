@@ -1,0 +1,100 @@
+{
+  "economic-empowerment": {
+    "heading": "Ekonomi yang tumbuh dari warga, bertahan setelah kami pergi.",
+    "intro": "Divisi Economic Empowerment membangun penghidupan yang layak dan berkelanjutan — berangkat dari potensi desa, pemuda, dan usaha warga, lalu disambungkan ke pasar, permodalan, dan teknologi. Fokusnya inklusif: keluarga prasejahtera, perempuan, pemuda, dan penyandang disabilitas.",
+    "toc": [
+      "Keluarga prasejahtera terbatas keterampilan, modal, dan akses pasar — penghasilan rapuh dan bergantung pada bantuan.",
+      "Pemuda lokal, pendamping usaha, pelatihan vokasi, permodalan bergulir, teknologi, dan jaringan pembeli.",
+      "Pelatihan keterampilan dan literasi keuangan, inkubasi unit usaha warga, pendampingan UMKM, kriya, dan ruang usaha inklusif.",
+      "Unit usaha berjalan di agribisnis, kriya, kuliner halal, dan layanan digital — lengkap dengan legalitas dan pembukuan.",
+      "Pendapatan keluarga meningkat, lapangan kerja lokal terbuka, dan usaha warga saling memasok.",
+      "Komunitas tangguh dan mandiri — ekonomi tumbuh dari warga dan bertahan setelah pendampingan selesai."
+    ],
+    "principlesHeading": "Empat prinsip yang menjaga cara kerja.",
+    "principlesIntro": "Prinsip yang dipakai untuk memilih program, mendampingi warga, dan mengukur hasilnya.",
+    "principles": [
+      { "title": "Berpusat pada komunitas", "text": "Rencana usaha dimulai dari kebutuhan, potensi, dan keputusan warga sendiri — bukan dari template yang sama untuk semua." },
+      { "title": "Pemuda-led & inklusif", "text": "Pemuda diposisikan sebagai penggerak utama; perempuan dan penyandang disabilitas mengambil peran penuh." },
+      { "title": "Berorientasi pasar & siap B2B", "text": "Hasil karya warga disambungkan ke kebutuhan nyata pasar, korporasi, dan pembeli tetap." },
+      { "title": "Hijau, terukur, dan bisa direplikasi", "text": "Setiap unit usaha dijaga ramah lingkungan, diukur dampaknya, dan dirancang bisa diulang di desa lain." }
+    ]
+  },
+  "environment": {
+    "heading": "Lingkungan yang sehat adalah syarat kehidupan.",
+    "intro": "Divisi Environment menyatukan tiga hal yang tidak bisa dipisahkan: akses air bersih dan sanitasi (WASH), layanan kesehatan (Health), serta pelestarian ekosistem (Lingkungan). Ketiganya menjaga agar warga tetap sehat, dan tanah, air, serta udara tetap layak diwariskan.",
+    "toc": [
+      "Warga kesulitan air bersih dan sanitasi layak; penyakit berbasis lingkungan dan kerusakan ekosistem mengancam kesehatan.",
+      "Tim kesehatan, relawan, mitra teknis, sarana air bersih dan sanitasi, alat skrining, serta bibit untuk pemulihan.",
+      "Pembangunan sumur dan jamban, skrining dan edukasi kesehatan, penanaman, pengelolaan mangrove, dan bank sampah.",
+      "Air minum aman dan sanitasi layak tersedia, layanan kesehatan menjangkau warga, ekosistem dan limbah terkelola.",
+      "Penyakit berbasis lingkungan menurun, kebiasaan higienis menguat, dan warga menjaga lingkungannya sendiri.",
+      "Masyarakat sehat dan tangguh menghadapi perubahan iklim — air, tanah, dan udara layak diwariskan."
+    ],
+    "principlesHeading": "Tiga prinsip yang menjaga cara kerja.",
+    "principlesIntro": "Prinsip yang dipakai untuk merancang layanan air, kesehatan, dan ekosistem di komunitas yang sama.",
+    "principles": [
+      { "title": "Air dan sanitasi lebih dulu", "text": "Tanpa air bersih dan jamban layak, program kesehatan dan pendidikan tidak akan bertahan." },
+      { "title": "Cegah sebelum sakit", "text": "Skrining, edukasi, dan pendampingan pasien menekan beban penyakit di tingkat warga." },
+      { "title": "Ekosistem sebagai penopang", "text": "Penanaman, pengelolaan mangrove, dan bank sampah menjaga sumber daya yang menopang kehidupan." }
+    ]
+  },
+  "food-security": {
+    "heading": "Pangan yang cukup, bergizi, dan sampai ke meja keluarga.",
+    "intro": "Divisi Food Security memastikan tidak ada keluarga yang melewati hari dengan perut kosong. Dua pilar — porsi bergizi siap santap dan paket bahan pokok — menjangkau kelompok paling rentan: anak, lansia, pekerja harian, dan keluarga terdampak krisis.",
+    "toc": [
+      "Anak, lansia, pekerja harian, dan keluarga terdampak krisis melewati hari tanpa pangan bergizi yang cukup.",
+      "Dapur komunitas, relawan, pemasok lokal, dana pangan, dan jaringan distribusi.",
+      "Memasak dan menyalurkan porsi bergizi siap santap; merakit dan mengantar paket bahan pokok lengkap untuk satu keluarga.",
+      "Porsi bergizi tersalur setiap hari dan paket bahan pokok tersampaikan kepada keluarga paling rentan.",
+      "Kebutuhan pangan harian terpenuhi, gizi keluarga membaik, dan dapur warga ikut menghidupkan pemasok lokal.",
+      "Tidak ada keluarga yang tidur lapar — pangan bergizi cukup setiap hari, tanpa menunggu musim panen atau belas kasihan."
+    ],
+    "principlesHeading": "Tiga prinsip yang menjaga cara kerja.",
+    "principlesIntro": "Prinsip yang dipakai untuk memastikan bantuan pangan datang cepat, layak, dan melibatkan warga.",
+    "principles": [
+      { "title": "Porsi hari ini, bukan janji besok", "text": "Makanan datang hangat, bergizi, dan bisa langsung dimakan saat dibutuhkan." },
+      { "title": "Paket yang utuh untuk satu keluarga", "text": "Bahan pokok dikemas lengkap agar satu keluarga bisa memasak sendiri di rumah." },
+      { "title": "Dapur yang melibatkan warga", "text": "Bahan dibeli dari pemasok lokal dan diolah bersama relawan, menghidupkan ekonomi sekitar." }
+    ]
+  },
+  "education": {
+    "heading": "Ruang belajar yang layak, sampai ke daerah pelosok.",
+    "intro": "Divisi Education mewujudkan lingkungan pendidikan yang layak, aman, dan nyaman bagi anak-anak di daerah terlayani. Lewat renovasi sekolah dan rumah ibadah, fasilitas sanitasi, serta perlengkapan belajar, setiap anak punya tempat untuk tumbuh.",
+    "toc": [
+      "Anak di daerah pelosok belajar di kelas yang rusak, tanpa sanitasi layak, furnitur, dan perlengkapan yang memadai.",
+      "Relawan, tim teknis, mitra sekolah dan pemerintah desa, material renovasi, furnitur, dan perlengkapan belajar.",
+      "Renovasi ruang kelas, asrama, dan sekolah; pembangunan MCK terpisah; pengadaan furnitur kelas dan atribut siswa baru.",
+      "Kelas, asrama, sekolah, dan sanitasi layak tersedia — lengkap dengan furnitur dan perlengkapan bagi siswa.",
+      "Anak kembali belajar di ruang yang aman dan nyaman, dengan fasilitas setara sekolah kota.",
+      "Setiap anak di daerah pelosok punya tempat layak untuk tumbuh — pendidikan yang aman dan nyaman."
+    ],
+    "principlesHeading": "Empat prinsip yang menjaga cara kerja.",
+    "principlesIntro": "Prinsip yang dipakai untuk memilih sekolah, merancang renovasi, dan menjaga fasilitas tetap terawat.",
+    "principles": [
+      { "title": "Kesetaraan pendidikan", "text": "Anak di ujung pelosok berhak atas fasilitas yang setara dengan kota." },
+      { "title": "Ruang belajar aman & kondusif", "text": "Kelas yang tidak bocor, bercahaya, dan berdinding kuat menjaga semangat belajar." },
+      { "title": "Fasilitas inklusif & memadai", "text": "Sanitasi layak, akses ramah disabilitas, dan ruang yang bisa dipakai semua anak." },
+      { "title": "Kolaborasi & dampak berkelanjutan", "text": "Sekolah, komite warga, dan pemerintah desa dilibatkan agar fasilitas terawat setelah serah terima." }
+    ]
+  },
+  "islamic-world": {
+    "heading": "Solidaritas untuk ummah yang bermartabat.",
+    "intro": "Divisi Islamic World berdiri bersama komunitas Muslim yang terdampak krisis — terutama Palestina dan Gaza. Lewat enam pilar — air bersih, pendidikan anak, rekonstruksi, pangan, layanan medis & disabilitas, serta perlindungan musim dingin — kami bekerja dari kebutuhan darurat sampai pemulihan yang berkelanjutan.",
+    "toc": [
+      "Komunitas Muslim terdampak krisis — terutama di Gaza — kehilangan hunian, air bersih, pendidikan, pangan, dan layanan kesehatan.",
+      "Dana amanah zakat dan donasi, relawan, mitra kemanusiaan, serta tim lapangan lintas wilayah.",
+      "Respons darurat, distribusi pangan, layanan medis dan disabilitas, perlindungan musim dingin, pendidikan anak, dan rekonstruksi.",
+      "Bantuan darurat tersalur; air bersih, hunian, fasilitas pendidikan, kesehatan, dan infrastruktur dasar mulai pulih.",
+      "Kehidupan warga mulai stabil; perempuan, anak, dan pemuda kembali berdaya dengan layanan yang menjangkau.",
+      "Palestina dan komunitas Muslim hidup bermartabat — masyarakat tangguh menuju pemulihan berkelanjutan."
+    ],
+    "principlesHeading": "Empat prinsip yang menjaga cara kerja.",
+    "principlesIntro": "Prinsip yang dipakai untuk memilih program, menyalurkan amanah, dan mengukur pemulihan.",
+    "principles": [
+      { "title": "Kemanusiaan & martabat", "text": "Bantuan diberikan tanpa merendahkan; penerima dilibatkan dalam setiap keputusan." },
+      { "title": "Berbasis komunitas & inklusif", "text": "Rencana pemulihan disusun bersama warga dan menjangkau perempuan, anak, lansia, serta penyandang disabilitas." },
+      { "title": "Nilai Islam & solidaritas", "text": "Bekerja dari amanah, zakat, dan semangat ukhuwah yang menjaga kepercayaan pemberi donasi." },
+      { "title": "Pemulihan berkelanjutan & akuntabel", "text": "Dari bantuan darurat ke pembangunan: setiap program diukur, dilaporkan, dan diserahkan ke komunitas." }
+    ]
+  }
+}

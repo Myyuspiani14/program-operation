@@ -1,0 +1,1466 @@
+{
+   "divisions" : [
+      {
+         "long" : "Lima pilar yang menggerakkan ekonomi warga: desa, pemuda, UMKM, kriya rumahan, dan inklusi disabilitas. Di dalamnya ada 16 program yang saling memasok.",
+         "name" : "Economic Empowerment",
+         "num" : "01",
+         "short" : "Keterampilan, unit usaha, dan pasar yang bertahan setelah pendampingan selesai.",
+         "slug" : "economic-empowerment"
+      },
+      {
+         "long" : "Tiga pilar yang menjaga prasyarat hidup sehat: layanan kesehatan, air bersih dan sanitasi, serta pelestarian lingkungan.",
+         "name" : "Environment",
+         "num" : "02",
+         "short" : "Air bersih, sanitasi, kesehatan, dan ekosistem yang menopang kualitas hidup warga.",
+         "slug" : "environment"
+      },
+      {
+         "long" : "Dua pilar pangan: porsi bergizi harian dan paket bahan pokok untuk satu keluarga.",
+         "name" : "Food Security",
+         "num" : "03",
+         "short" : "Pangan bergizi dan bahan pokok untuk keluarga yang paling rentan.",
+         "slug" : "food-security"
+      },
+      {
+         "long" : "Tiga pilar pendidikan: rumah ibadah yang layak, fasilitas sekolah, dan distribusi Al-Qur'an ke seluruh Indonesia.",
+         "name" : "Education",
+         "num" : "04",
+         "short" : "Ruang belajar, fasilitas sekolah, dan literasi keagamaan untuk generasi berikutnya.",
+         "slug" : "education"
+      },
+      {
+         "long" : "Enam pilar pemulihan dan penguatan komunitas Muslim — terutama Palestina dan Gaza: air bersih, pendidikan anak, rekonstruksi, pangan, layanan medis, dan perlindungan musim dingin. Di dalamnya ada 20 program yang saling menopang.",
+         "name" : "Islamic World",
+         "num" : "05",
+         "short" : "Pemulihan komunitas Muslim — terutama Palestina — lewat air, pendidikan, hunian, pangan, kesehatan, dan perlindungan musim dingin.",
+         "slug" : "islamic-world"
+      }
+   ],
+   "pillars" : [
+      {
+         "about" : {
+            "heading" : "Sehat sebelum sakit, didampingi saat sulit.",
+            "paras" : [
+               "Kesehatan adalah prasyarat dari semua program lain. Anak yang sehat bisa belajar; pekerja yang sehat bisa bekerja; keluarga yang sehat tidak jatuh miskin karena biaya pengobatan.",
+               "Pilar Health bekerja di dua arah. Di tingkat komunitas, kami menggelar layanan preventif berupa skrining dan pemeriksaan gratis. Di tingkat personal, kami mendampingi pasien dan keluarganya melewati masa pengobatan — bukan hanya dengan bantuan, tetapi juga arah dan perhatian.",
+               "Keduanya berjalan bersama: pencegahan menekan jumlah kasus baru, pendampingan menjaga pasien yang sudah ada tetap mendapat perawatan."
+            ]
+         },
+         "cta" : {
+            "eyebrow" : "Mulai dari satu komunitas",
+            "heading" : "Satu pemeriksaan bisa menyelamatkan satu keluarga.",
+            "text" : "Dukung satu siklus layanan kesehatan komunitas, atau dampingi satu pasien sampai sembuh."
+         },
+         "division" : "Environment",
+         "integration" : {
+            "heading" : "Pencegahan bekerja paling baik saat semua lini ikut bergerak.",
+            "intro" : "Layanan kesehatan tidak berdiri sendiri. Air bersih, pangan bergizi, kebiasaan di sekolah, dan rumah ibadah menguatkan hasilnya.",
+            "items" : [
+               {
+                  "desc" : "Warga dan pemuda dilatih menjadi kader kesehatan, sekaligus membuka jalur kerja baru di desa.",
+                  "division" : "Economic Empowerment",
+                  "title" : "Kader & pendapatan"
+               },
+               {
+                  "desc" : "Tanpa air bersih dan jamban layak, pencegahan penyakit tidak berhenti di layanan kesehatan.",
+                  "division" : "Environment",
+                  "title" : "WASH: air & sanitasi"
+               },
+               {
+                  "desc" : "Pasokan pangan bergizi menopang pemulihan pasien dan tumbuh kembang anak.",
+                  "division" : "Food Security",
+                  "title" : "Gizi seimbang"
+               },
+               {
+                  "desc" : "Sekolah menjadi titik edukasi kebersihan dan pemeriksaan berkala bagi anak.",
+                  "division" : "Education",
+                  "title" : "Sekolah sehat"
+               },
+               {
+                  "desc" : "Udara, air, dan lingkungan kerja yang bersih menurunkan beban penyakit warga.",
+                  "division" : "Lingkungan",
+                  "title" : "Lingkungan bersih"
+               },
+               {
+                  "desc" : "Rumah ibadah menjadi simpul informasi, relawan, dan dukungan bagi keluarga yang merawat pasien.",
+                  "division" : "Islamic World",
+                  "title" : "Ruang ibadah & dukungan moral"
+               }
+            ],
+            "note" : "Contoh rantai: posyandu dan penyuluhan Health menjangkau keluarga lewat rumah ibadah; kader lokal yang dilatih Economic Empowerment menjaga layanan tetap berjalan; dapur Food Security memasok gizi, dan sekolah Education meneruskan kebiasaan sehat ke anak."
+         },
+         "lead" : "Layanan kesehatan yang datang lebih dekat: pencegahan bersama di tingkat warga, dan pendampingan yang lebih personal ketika satu keluarga berhadapan dengan sakit.",
+         "name" : "Health",
+         "num" : "06",
+         "outcomes" : [
+            {
+               "text" : "Warga berisiko tahu kondisinya lebih awal dan mendapat rujukan sebelum terlambat.",
+               "title" : "Deteksi lebih dini"
+            },
+            {
+               "text" : "Pasien personal dan keluarganya mendapat akses pengobatan yang terarah.",
+               "title" : "Pasien terpendampingi"
+            },
+            {
+               "text" : "Kader warga menjadi ujung tombak edukasi dan rujukan di komunitas.",
+               "title" : "Kader lokal aktif"
+            },
+            {
+               "text" : "Pencegahan dan pengobatan yang terkelola menahan keluarga dari pengeluaran katastrofik.",
+               "title" : "Biaya keluarga tertekan"
+            }
+         ],
+         "programs" : [
+            {
+               "desc" : "Pemeriksaan kesehatan gratis yang digelar bergotong royong di tingkat komunitas: tensi, gula darah, konsultasi dasar, dan rujukan bila perlu.",
+               "en" : "Skrining & Preventif Komunal",
+               "focus" : "Deteksi dini & edukasi kesehatan",
+               "name" : "Cek Kesehatan Gratis"
+            },
+            {
+               "desc" : "Intervensi kuratif dan pendampingan kesehatan pasien secara personal — menemani pengobatan agar tidak berhenti di tengah jalan.",
+               "en" : "Pendampingan Pasien Personal",
+               "focus" : "Pendampingan pasien & akses kuratif",
+               "name" : "Tabung Kesehatan (Personal)"
+            }
+         ],
+         "sdgs" : [
+            1,
+            2,
+            3,
+            4,
+            10,
+            17
+         ],
+         "slug" : "health",
+         "tagline" : "Sehat dimulai dari komunitas."
+      },
+      {
+         "about" : {
+            "heading" : "Air bersih bukan fasilitas. Ia fondasi.",
+            "paras" : [
+               "Satu sumur bisa mengubah lebih banyak hal daripada yang terlihat: anak-anak tidak lagi bolos karena mengambil air, ibu-ibu punya waktu untuk usaha, dan warga tidak lagi jatuh sakit karena air yang keruh.",
+               "Pilar WASH bekerja di sepanjang rantai: sumber air, jaringan, penyimpanan, sanitasi, dan kebiasaan. Infrastruktur dibangun bersama warga — lalu pengelolanya disiapkan agar fasilitas tetap berfungsi setelah serah terima.",
+               "Di situasi darurat seperti kekeringan, distribusi tangki air menjadi jembatan agar kebutuhan dasar tetap terpenuhi."
+            ]
+         },
+         "cta" : {
+            "eyebrow" : "Mulai dari satu sumber",
+            "heading" : "Setetes air bersih mengubah banyak hal.",
+            "text" : "Dukungan dapat diarahkan ke satu sumur, satu jaringan, atau satu paket sanitasi komunitas."
+         },
+         "division" : "Environment",
+         "integration" : {
+            "heading" : "Air bersih membuka jalan bagi semua program lain.",
+            "intro" : "Satu sumber air yang berfungsi menyentuh kesehatan, ekonomi, pendidikan, dan lingkungan sekaligus.",
+            "items" : [
+               {
+                  "desc" : "Air bersih dan sanitasi adalah intervensi kesehatan paling murah dan paling berdampak.",
+                  "division" : "Environment",
+                  "title" : "Health: pencegahan penyakit"
+               },
+               {
+                  "desc" : "Warga — terutama perempuan — mendapat waktu lebih untuk belajar, bekerja, dan mengurus usaha.",
+                  "division" : "Economic Empowerment",
+                  "title" : "Waktu yang kembali"
+               },
+               {
+                  "desc" : "Kelas dan sanitasi sekolah menopang kehadiran serta konsentrasi anak.",
+                  "division" : "Education",
+                  "title" : "Sekolah dengan air & toilet layak"
+               },
+               {
+                  "desc" : "Penanaman pohon dan pengelolaan limbah menjaga debit dan kualitas air sumber.",
+                  "division" : "Lingkungan",
+                  "title" : "Sumber air terjaga"
+               },
+               {
+                  "desc" : "Air bersih menopang dapur, kebun, dan pengolahan makanan yang aman.",
+                  "division" : "Food Security",
+                  "title" : "Higiene pangan"
+               },
+               {
+                  "desc" : "Fasilitas air dan sanitasi di sekitar rumah ibadah menopang kebersihan dan kenyamanan jamaah.",
+                  "division" : "Islamic World",
+                  "title" : "MCK & wudu"
+               }
+            ],
+            "note" : "Contoh rantai: sumur dan MCK dari WASH membuka lahan kebun dan memangkas waktu mengangkut air; waktu yang kembali dipakai untuk usaha (Economic Empowerment), air bersih masuk ke dapur (Food Security), dan MCK sekolah menjaga anak tetap belajar (Education)."
+         },
+         "lead" : "Dari sumur bor dan pipa yang mengalir sampai jamban dan kebiasaan cuci tangan — kami membangun prasyarat paling dasar dari kehidupan yang sehat.",
+         "name" : "WASH",
+         "nameHtml" : "WASH",
+         "num" : "07",
+         "outcomes" : [
+            {
+               "text" : "Rumah tangga dan fasilitas umum terlayani air bersih yang lebih dekat dan andal.",
+               "title" : "Akses air layak"
+            },
+            {
+               "text" : "Warga beralih ke jamban sehat dan tidak lagi buang air di tempat terbuka.",
+               "title" : "Sanitasi membaik"
+            },
+            {
+               "text" : "Kejadian diare dan penyakit berbasis lingkungan menurun seiring perbaikan air dan kebiasaan.",
+               "title" : "Penyakit menurun"
+            },
+            {
+               "text" : "Kelompok pengelola air merawat sumber, jaringan, dan tarif secara mandiri.",
+               "title" : "Fasilitas terkelola"
+            }
+         ],
+         "programs" : [
+            {
+               "desc" : "Distribusi tangki air bersih untuk wilayah terdampak kekeringan atau kebutuhan insidental lainnya.",
+               "en" : "Water Tank & Respons Kekeringan",
+               "focus" : "Pasokan air darurat & insidental",
+               "name" : "Berbagi Air Bersih"
+            },
+            {
+               "desc" : "Pembangunan sumur bor dan water center sebagai sumber air utama komunitas.",
+               "en" : "Sumur Bor & Water Center",
+               "focus" : "Sumber air & pusat layanan air",
+               "name" : "Sumur Bor"
+            },
+            {
+               "desc" : "Pembangunan jaringan pipa yang membawa air dari sumber ke rumah-rumah dan fasilitas umum.",
+               "en" : "Jaringan Pipa Air Bersih",
+               "focus" : "Distribusi air ke permukiman",
+               "name" : "Pipanisasi"
+            },
+            {
+               "desc" : "Pembangunan mandi, cuci, dan kakus dengan fokus pada perbaikan sanitasi warga.",
+               "en" : "Sanitasi Komunitas",
+               "focus" : "Sanitasi layak & jamban sehat",
+               "name" : "Pembangunan MCK"
+            },
+            {
+               "desc" : "Pemasangan filter air bersih dan solusi desalinasi untuk wilayah dengan sumber air berkualitas terbatas.",
+               "en" : "Filter Air & Desalinasi",
+               "focus" : "Pengolahan air layak konsumsi",
+               "name" : "Water Filter"
+            },
+            {
+               "desc" : "Edukasi pembiasaan hidup bersih dan sehat di rumah, sekolah, dan ruang komunitas.",
+               "en" : "Edukasi Perilaku Bersih & Sehat",
+               "focus" : "Kebiasaan higiene & kesadaran warga",
+               "name" : "Program PHBS"
+            }
+         ],
+         "sdgs" : [
+            1,
+            3,
+            4,
+            10,
+            12,
+            17
+         ],
+         "short" : "Air bersih, sanitasi, dan kebiasaan hidup sehat untuk komunitas.",
+         "slug" : "wash",
+         "tagline" : "Air bersih, sanitasi, dan kebiasaan yang menyehatkan."
+      },
+      {
+         "about" : {
+            "heading" : "Menjaga alam, mengubah sampah jadi nilai.",
+            "paras" : [
+               "Krisis iklim dan kerusakan lingkungan paling cepat memukul warga yang paling sedikit sumber dayanya. Karena itu lingkungan bukan urusan terpisah — ia bagian dari rencana yang sama untuk pangan, air, dan pendapatan.",
+               "Pilar Lingkungan bekerja melalui tiga jalur: memulihkan bentang alam lewat mangrove dan pohon, mengelola sampah lewat bank sampah, dan mengajak warga merawat keduanya secara berkelanjutan.",
+               "Setiap gerakan dirancang partisipatif: warga menanam, warga mengelola, dan nilai ekonomi dari hasilnya kembali ke komunitas."
+            ]
+         },
+         "cta" : {
+            "eyebrow" : "Mulai dari satu hamparan",
+            "heading" : "Yang kita tanam hari ini menjaga hari esok.",
+            "text" : "Danai satu aksi penanaman, satu bank sampah, atau satu kawasan pesisir bersama."
+         },
+         "division" : "Environment",
+         "integration" : {
+            "heading" : "Ekologi yang sehat adalah ekonomi yang sehat.",
+            "intro" : "Pemulihan bentang alam dan pengelolaan sampah bersinggungan langsung dengan air, pangan, dan penghidupan warga.",
+            "items" : [
+               {
+                  "desc" : "Pohon dan mangrove menjaga kualitas serta ketersediaan air yang dipakai warga.",
+                  "division" : "Environment",
+                  "title" : "WASH: daerah tangkapan air"
+               },
+               {
+                  "desc" : "Kebun, peternakan, dan kriya berjalan lebih bersih dengan bahan lokal dan limbah yang diolah.",
+                  "division" : "Economic Empowerment",
+                  "title" : "Usaha berbasis hijau"
+               },
+               {
+                  "desc" : "Lingkungan yang lebih bersih menurunkan risiko penyakit berbasis lingkungan.",
+                  "division" : "Health",
+                  "title" : "Air & udara lebih baik"
+               },
+               {
+                  "desc" : "Ekosistem pesisir dan lahan sehat menopang keragaman pangan.",
+                  "division" : "Food Security",
+                  "title" : "Sumber pangan alami"
+               },
+               {
+                  "desc" : "Murid belajar dan mempraktikkan konservasi serta pengelolaan sampah.",
+                  "division" : "Education",
+                  "title" : "Sekolah berwawasan lingkungan"
+               },
+               {
+                  "desc" : "Rumah ibadah menjadi contoh pengelolaan sampah dan penghijauan.",
+                  "division" : "Islamic World",
+                  "title" : "Kebersihan & amanah lingkungan"
+               }
+            ],
+            "note" : "Contoh rantai: bank sampah dan air terjaga dari Lingkungan memulihkan ekosistem desa; bahan organik kembali ke kebun dan dapur (Food Security), usaha hijau menumbuhkan penghasilan (Economic Empowerment), dan sekolah meneruskan kebiasaan bersih (Education)."
+         },
+         "lead" : "Mangrove, pohon, dan bank sampah: kami merawat ekosistem sekaligus membuka peluang ekonomi baru dari cara mengelolanya.",
+         "name" : "Lingkungan",
+         "nameHtml" : "Ling<span>kungan</span>",
+         "num" : "08",
+         "outcomes" : [
+            {
+               "text" : "Mangrove yang tertanam menahan abrasi dan memulihkan habitat pesisir.",
+               "title" : "Garis pantai terjaga"
+            },
+            {
+               "text" : "Pohon yang ditanam bersama warga memperkuat tutupan hijau dan daerah resapan.",
+               "title" : "Hijau bertambah"
+            },
+            {
+               "text" : "Bank sampah menekan sampah ke TPA dan menambah pemasukan warga.",
+               "title" : "Sampah menjadi nilai"
+            },
+            {
+               "text" : "Komunitas punya pengetahuan dan mekanisme untuk merawat lingkungan bersama.",
+               "title" : "Warga siaga iklim"
+            }
+         ],
+         "programs" : [
+            {
+               "desc" : "Penanaman mangrove untuk menjaga garis pantai, habitat pesisir, dan sumber penghidupan nelayan.",
+               "en" : "Penanaman Mangrove",
+               "focus" : "Sabuk pantai & ekosistem pesisir",
+               "name" : "Action For Mangrove"
+            },
+            {
+               "desc" : "Gerakan penanaman pohon bersama warga untuk tutupan hijau, sumber air, dan kualitas udara yang lebih baik.",
+               "en" : "Gerakan Penanaman Pohon",
+               "focus" : "Tutupan hijau & konservasi air",
+               "name" : "1 Pohon 1 Harapan"
+            },
+            {
+               "desc" : "Bank sampah yang mengubah sampah terpilah menjadi nilai ekonomi sekaligus mengurangi beban TPA.",
+               "en" : "Bank Sampah & Ekonomi Sirkular",
+               "focus" : "Bank sampah & daur ulang",
+               "name" : "GreenCycle Waste Bank"
+            }
+         ],
+         "sdgs" : [
+            1,
+            2,
+            8,
+            12,
+            13,
+            14,
+            15,
+            17
+         ],
+         "slug" : "lingkungan",
+         "tagline" : "Hidup selaras dengan lingkungan yang menjaganya."
+      },
+      {
+         "about" : {
+            "heading" : "Lapar tidak menunggu musim.",
+            "paras" : [
+               "Bagi keluarga yang berjuang di garis paling bawah, satu porsi makanan hari ini adalah jeda yang membuat besok masih mungkin. Program ini memastikan porsi itu datang panas, bergizi, dan layak.",
+               "Operasi Makan Gratis bekerja lewat dapur komunitas yang melibatkan warga: bahan dibeli dari pemasok lokal, diolah bersama, dan dibagikan langsung ke titik-titik kebutuhan.",
+               "Selain memenuhi gizi, dapur ini menjadi titik temu relawan, informasi, dan penguatan sosial antarwarga."
+            ]
+         },
+         "cta" : {
+            "eyebrow" : "Mulai dari satu porsi",
+            "heading" : "Satu porsi hari ini berarti satu hari yang terlewati.",
+            "text" : "Dukung satu siklus distribusi, atau ajak komunitas Anda ikut memasak dan membagikan."
+         },
+         "division" : "Food Security",
+         "integration" : {
+            "heading" : "Dapur yang menggerakkan banyak hal.",
+            "intro" : "Satu porsi bergizi menyentuh kesehatan, ekonomi lokal, pendidikan, dan nilai berbagi di komunitas.",
+            "items" : [
+               {
+                  "desc" : "Dapur komunitas dan katering menyerap tenaga kerja serta bahan baku dari desa.",
+                  "division" : "Economic Empowerment",
+                  "title" : "Dapur jadi unit usaha"
+               },
+               {
+                  "desc" : "Porsi bergizi mendukung pasien dan kelompok rentan yang sedang menjalani pengobatan.",
+                  "division" : "Environment",
+                  "title" : "Health: gizi & pengobatan"
+               },
+               {
+                  "desc" : "Paket bahan pokok untuk dibawa pulang, porsi matang untuk dimakan hari itu.",
+                  "division" : "Food Security",
+                  "title" : "Box of Happiness: dua pintu pangan"
+               },
+               {
+                  "desc" : "Porsi makan anak sekolah menjaga konsentrasi dan kehadiran.",
+                  "division" : "Education",
+                  "title" : "Anak kenyang, kelas fokus"
+               },
+               {
+                  "desc" : "Pengelolaan sisa bahan dan kemasan ditekan agar distribusi tetap ramah lingkungan.",
+                  "division" : "Lingkungan",
+                  "title" : "Dapur minim sampah"
+               },
+               {
+                  "desc" : "Dapur di sekitar masjid menghidupkan nilai berbagi dan gotong royong warga.",
+                  "division" : "Islamic World",
+                  "title" : "Dapur masjid & berbagi"
+               }
+            ],
+            "note" : "Contoh rantai: dapur umum dikelola kader Economic Empowerment dengan bahan dari kebun dan pasar lokal (Environment, Food Security); porsi bergizinya menopang anak belajar (Education) dan warga pulih (Health), sisa organiknya kembali ke lingkungan."
+         },
+         "lead" : "Satu porsi makanan bergizi setiap hari bagi mereka yang paling rentan — anak, lansia, pekerja harian, dan keluarga terdampak krisis.",
+         "name" : "Operasi Makan Gratis",
+         "nameHtml" : "Operasi Makan <span>Gratis</span>",
+         "num" : "09",
+         "outcomes" : [
+            {
+               "text" : "Kelompok rentan mendapat asupan harian yang layak dan teratur.",
+               "title" : "Lapar harian terpenuhi"
+            },
+            {
+               "text" : "Anak-anak mendapat makanan bergizi pada masa pertumbuhan.",
+               "title" : "Gizi anak terjaga"
+            },
+            {
+               "text" : "Warga dan pemuda ambil bagian dalam dapur, distribusi, dan pendataan.",
+               "title" : "Relawan terlibat"
+            },
+            {
+               "text" : "Berbagi menjadi kebiasaan komunitas, bukan bergantung pada satu donor.",
+               "title" : "Kepekaan sosial tumbuh"
+            }
+         ],
+         "programs" : [
+            {
+               "desc" : "Penyediaan dan distribusi satu porsi makanan bergizi setiap hari kepada mereka yang membutuhkan.",
+               "en" : "Distribusi Porsi Bergizi",
+               "focus" : "Satu porsi bergizi, setiap hari",
+               "name" : "Operasi Makan Gratis"
+            }
+         ],
+         "sdgs" : [
+            1,
+            2,
+            3,
+            8,
+            12,
+            17
+         ],
+         "slug" : "operasi-makan-gratis",
+         "tagline" : "Porsi bergizi, harga diri terjaga."
+      },
+      {
+         "about" : {
+            "heading" : "Bantuan yang memberi pilihan.",
+            "paras" : [
+               "Kadang bantuan yang paling dihargai bukan yang paling mahal, tetapi yang lengkap dan tepat. Box of Happiness merangkai bahan pokok inti dalam satu paket untuk satu keluarga.",
+               "Karena berbentuk bahan pangan, paket ini mengembalikan keleluasaan keluarga: menentukan menu, menyesuaikan kebutuhan anak, dan memasak bersama.",
+               "Distribusi menyasar keluarga prasejahtera, lansia yang hidup sendiri, dan keluarga terdampak bencana atau krisis."
+            ]
+         },
+         "cta" : {
+            "eyebrow" : "Mulai dari satu boks",
+            "heading" : "Satu boks untuk satu keluarga, sampai pekan terlewati.",
+            "text" : "Dukung pengadaan rutin paket bahan pokok atau jadilah titik distribusi di kota Anda."
+         },
+         "division" : "Food Security",
+         "integration" : {
+            "heading" : "Satu paket, banyak tangan yang menopang.",
+            "intro" : "Paket bahan pokok menghubungkan pangan, gizi, ekonomi desa, dan kepedulian dari banyak pihak.",
+            "items" : [
+               {
+                  "desc" : "Saling melengkapi: makanan siap saji untuk hari ini, bahan pokok untuk pekan ini.",
+                  "division" : "Food Security",
+                  "title" : "Operasi Makan Gratis: porsi & paket"
+               },
+               {
+                  "desc" : "Bahan pokok dibeli dari pelaku usaha dan koperasi desa, menghidupkan ekonomi setempat.",
+                  "division" : "Economic Empowerment",
+                  "title" : "Belanja dari lokal"
+               },
+               {
+                  "desc" : "Isi paket disusun dengan pertimbangan gizi seimbang, bukan sekadar jumlah.",
+                  "division" : "Environment",
+                  "title" : "Health: gizi keluarga"
+               },
+               {
+                  "desc" : "Keluarga yang tercukupi pangannya lebih mampu menjaga anak tetap sekolah.",
+                  "division" : "Education",
+                  "title" : "Anak sekolah terdukung"
+               },
+               {
+                  "desc" : "Pengemasan paket dirancang minim limbah dan dapat didaur ulang.",
+                  "division" : "Lingkungan",
+                  "title" : "Kemasan bijak"
+               },
+               {
+                  "desc" : "Penyaluran dari donasi keagamaan menjadikan berbagi lebih terarah dan amanah.",
+                  "division" : "Islamic World",
+                  "title" : "Zakat, infak, sedekah"
+               }
+            ],
+            "note" : "Contoh rantai: paket sembako dibeli dari UMKM dan petani sekitar (Economic Empowerment), disusun bersama dapur Food Security, diantar lewat rumah ibadah (Islamic World), dan anak penerimanya tetap masuk sekolah (Education)."
+         },
+         "lead" : "Satu boks berisi bahan pokok lengkap untuk satu keluarga — pilihan agar keluarga tetap bisa memilih, memasak, dan menjaga gizi sendiri.",
+         "name" : "Box of Happiness",
+         "nameHtml" : "Box of <span>Happiness</span>",
+         "num" : 10,
+         "outcomes" : [
+            {
+               "text" : "Keluarga penerima memiliki pangan yang cukup untuk periode bantuan.",
+               "title" : "Kebutuhan pokok terpenuhi"
+            },
+            {
+               "text" : "Isi paket mendorong pilihan makanan yang lebih beragam dan bergizi.",
+               "title" : "Nilai gizi membaik"
+            },
+            {
+               "text" : "Waktu dan tenaga yang tersemat membantu keluarga fokus memulihkan kehidupan.",
+               "title" : "Keluarga lebih tahan"
+            },
+            {
+               "text" : "Pembelian bahan dari pemasok lokal dan pelaku usaha mikro.",
+               "title" : "Ekonomi lokal ikut bergerak"
+            }
+         ],
+         "programs" : [
+            {
+               "desc" : "Satu paket lengkap bahan pokok untuk kebutuhan satu keluarga, disiapkan dan disalurkan secara terukur.",
+               "en" : "Paket Bahan Pokok Keluarga",
+               "focus" : "1 paket untuk 1 keluarga",
+               "name" : "Box of Happiness"
+            }
+         ],
+         "sdgs" : [
+            1,
+            2,
+            3,
+            10,
+            12,
+            17
+         ],
+         "slug" : "box-of-happiness",
+         "tagline" : "Paket lengkap, keluarga terjaga."
+      },
+      {
+         "about" : {
+            "heading" : "Kubah yang berdiri, komunitas yang terhubung.",
+            "paras" : [
+               "Di banyak daerah, masjid dan musala adalah satu-satunya bangunan yang bisa menampung seluruh warga. Sayangnya banyak yang dibangun seadanya — kekurangan ventilasi, penerangan, dan tempat untuk anak belajar.",
+               "Ekspedisi 100 Kubah memperbaiki dan membangun tempat ibadah bersama warga. Di bawah kubah yang sama, anak-anak belajar, warga bermusyawarah, dan layanan dasar menemukan titik temunya.",
+               "Program ini juga membawa energi bersih — penerangan hemat energi dan air yang lebih layak — agar tempat ibadah nyaman dan dikelola secara berkelanjutan."
+            ]
+         },
+         "cta" : {
+            "eyebrow" : "Mulai dari satu kubah",
+            "heading" : "Rumah ibadah yang layak, komunitas yang terhubung.",
+            "text" : "Dukung renovasi satu masjid atau musala, termasuk energi bersih dan peralatan ibadahnya."
+         },
+         "division" : "Education",
+         "integration" : {
+            "heading" : "Rumah ibadah adalah milik bersama semua program.",
+            "intro" : "Kubah yang layak menjadi titik temu air, pendidikan, kesehatan, lingkungan, dan kegiatan warga.",
+            "items" : [
+               {
+                  "desc" : "Ruang ibadah menjadi tempat musyawarah warga dan pusat informasi program desa.",
+                  "division" : "Economic Empowerment",
+                  "title" : "Titik koordinasi desa"
+               },
+               {
+                  "desc" : "Fasilitas air bersih dan sanitasi di sekitar masjid menopang kebersihan ibadah dan warga.",
+                  "division" : "Environment",
+                  "title" : "WASH: wudu & sanitasi"
+               },
+               {
+                  "desc" : "Suasana ibadah yang nyaman memikat anak untuk mengaji dan belajar.",
+                  "division" : "Education",
+                  "title" : "Lentera Indonesia: rumah belajar"
+               },
+               {
+                  "desc" : "Penerangan hemat energi dan penghijauan halaman masjid menopang lingkungan yang lebih baik.",
+                  "division" : "Lingkungan",
+                  "title" : "Energi bersih & hijau"
+               },
+               {
+                  "desc" : "Distribusi Al-Qur'an dan pembinaan keagamaan menghidupkan rumah ibadah yang baru dibangun.",
+                  "division" : "Education",
+                  "title" : "Quran for Peace: mushaf & pembinaan"
+               },
+               {
+                  "desc" : "Masjid yang layak sering menjadi titik layanan kesehatan komunitas.",
+                  "division" : "Health",
+                  "title" : "Posko & pemeriksaan"
+               }
+            ],
+            "note" : "Contoh rantai: masjid yang direnovasi menjadi titik koordinasi warga (Economic Empowerment), sumber air & wudu bersih (Environment), ruang belajar anak (Education), dan posko kesehatan (Health) — satu bangunan memutar manfaat ke semua pilar."
+         },
+         "lead" : "Renovasi dan pembangunan masjid, musala, serta alat ibadah — dirangkai dengan energi bersih dan penguatan komunitas agar rumah ibadah berfungsi penuh.",
+         "name" : "Ekspedisi 100 Kubah",
+         "nameHtml" : "Ekspedisi 100 <span>Kubah</span>",
+         "num" : 11,
+         "outcomes" : [
+            {
+               "text" : "Masjid dan musala yang nyaman, aman, dan memadai untuk jamaah.",
+               "title" : "Rumah ibadah layak"
+            },
+            {
+               "text" : "Anak-anak memiliki tempat mengaji dan belajar yang layak.",
+               "title" : "Ruang belajar anak"
+            },
+            {
+               "text" : "Warga punya pusat kegiatan sosial dan musyawarah.",
+               "title" : "Komunitas terhubung"
+            },
+            {
+               "text" : "Penerangan dan fasilitas hemat energi menekan biaya operasional.",
+               "title" : "Energi bersih dipakai"
+            }
+         ],
+         "programs" : [
+            {
+               "desc" : "Renovasi dan pembangunan masjid atau musala, pengadaan alat ibadah, dirangkai dengan energi bersih dan penguatan komunitas.",
+               "en" : "Renovasi & Pembangunan Rumah Ibadah",
+               "focus" : "100 kubah · energi bersih · komunitas berdaya",
+               "name" : "Ekspedisi 100 Kubah"
+            }
+         ],
+         "sdgs" : [
+            3,
+            4,
+            8,
+            10,
+            17
+         ],
+         "slug" : "ekspedisi-100-kubah",
+         "tagline" : "Rumah ibadah yang juga ruang belajar."
+      },
+      {
+         "about" : {
+            "heading" : "Cahaya kecil di ruang kelas yang runtuh.",
+            "paras" : [
+               "Ada anak yang belajar di ruang kelas tanpa atap, berbagi bangku, atau menulis tanpa buku. Bukan karena kurang cerdas, tetapi karena fasilitas dan perbekalan tidak pernah sampai.",
+               "Lentera Indonesia menyediakan fasilitas sekolah, merenovasi ruang belajar yang rusak, dan membagikan paket belajar kepada anak-anak yang membutuhkan.",
+               "Perbaikan fisik selalu dibarengi keterlibatan guru dan orang tua, agar sekolah yang diperbaiki tidak hanya layak dilihat, tetapi juga benar-benar dipakai belajar."
+            ]
+         },
+         "cta" : {
+            "eyebrow" : "Mulai dari satu kelas",
+            "heading" : "Setiap ruang kelas yang layak menyalakan harapan.",
+            "text" : "Dukung renovasi satu sekolah, pengadaan fasilitas, atau paket belajar untuk satu angkatan."
+         },
+         "division" : "Education",
+         "integration" : {
+            "heading" : "Sekolah adalah simpul masa depan.",
+            "intro" : "Ruang kelas yang layak butuh kesehatan, gizi, air bersih, dan rumah ibadah yang ikut menjaga anak.",
+            "items" : [
+               {
+                  "desc" : "Masjid dan musala yang layak menjadi ruang belajar tambahan bagi anak-anak.",
+                  "division" : "Education",
+                  "title" : "Ekspedisi 100 Kubah: rumah ibadah & belajar"
+               },
+               {
+                  "desc" : "Keluarga yang ekonominya membaik lebih mampu menjaga anak tetap sekolah.",
+                  "division" : "Economic Empowerment",
+                  "title" : "Orang tua berpenghasilan"
+               },
+               {
+                  "desc" : "Air bersih, sanitasi, dan pemeriksaan berkala menjaga anak sehat dan hadir di kelas.",
+                  "division" : "Environment",
+                  "title" : "Health: sekolah sehat"
+               },
+               {
+                  "desc" : "Bahan bacaan keagamaan melengkapi literasi anak di sekolah dan rumah.",
+                  "division" : "Education",
+                  "title" : "Quran for Peace: literasi keagamaan"
+               },
+               {
+                  "desc" : "Halaman, sampah, dan air sekolah dikelola bersama murid.",
+                  "division" : "Lingkungan",
+                  "title" : "Sekolah hijau"
+               },
+               {
+                  "desc" : "Kebutuhan sekolah di Gaza menjadi bagian dari perhatian yang sama.",
+                  "division" : "Islamic World",
+                  "title" : "Sekolah Harapan Gaza"
+               }
+            ],
+            "note" : "Contoh rantai: ruang kelas yang direnovasi menjadi pusat belajar anak; orang tua punya penghasilan dari usaha lokal (Economic Empowerment), sekolah punya air & sanitasi layak (Environment), dan lulusannya melanjutkan ke kelas keterampilan serta literasi keagamaan (Education, Islamic World)."
+         },
+         "lead" : "Fasilitas sekolah, renovasi ruang kelas, dan paket belajar — membuka pintu pendidikan yang layak untuk anak-anak di daerah yang paling terbatas.",
+         "name" : "Lentera Indonesia",
+         "nameHtml" : "Lentera <span>Indonesia</span>",
+         "num" : 12,
+         "outcomes" : [
+            {
+               "text" : "Kelas yang direnovasi memberi tempat belajar yang aman dan nyaman.",
+               "title" : "Ruang belajar aman"
+            },
+            {
+               "text" : "Anak penerima memiliki paket belajar yang memadai.",
+               "title" : "Perlengkapan belajar"
+            },
+            {
+               "text" : "Sekolah yang layak mendorong anak kembali dan bertahan di sekolah.",
+               "title" : "Kehadiran naik"
+            },
+            {
+               "text" : "Guru mendapat lingkungan kerja yang lebih baik untuk mengajar.",
+               "title" : "Guru terdukung"
+            }
+         ],
+         "programs" : [
+            {
+               "desc" : "Penyediaan fasilitas sekolah, renovasi ruang belajar, dan paket belajar untuk anak-anak yang membutuhkan.",
+               "en" : "Fasilitas Sekolah & Paket Belajar",
+               "focus" : "Renovasi sekolah & paket belajar",
+               "name" : "Lentera Indonesia"
+            }
+         ],
+         "sdgs" : [
+            1,
+            4,
+            5,
+            8,
+            10
+         ],
+         "slug" : "lentera-indonesia",
+         "tagline" : "Ruang belajar yang layak, masa depan yang terang."
+      },
+      {
+         "about" : {
+            "heading" : "Dari rak gudang sampai meja belajar.",
+            "paras" : [
+               "Di banyak pelosok, satu mushaf dipakai bergiliran banyak orang. Anak-anak menghafal dari papan tulis atau saling meminjam kitab yang sudah sobek.",
+               "Quran for Peace mengadakan dan mendistribusikan Al-Qur'an ke sekolah, pesantren, masjid, dan keluarga di seluruh Indonesia.",
+               "Program ini bekerja bersama jaringan lokal — guru ngaji, pengurus masjid, dan relawan — sehingga penyalurannya tepat sasaran dan benar-benar dipakai."
+            ]
+         },
+         "cta" : {
+            "eyebrow" : "Mulai dari satu mushaf",
+            "heading" : "Satu mushaf bisa menjadi awal dari banyak bacaan.",
+            "text" : "Dukung pengadaan dan pengiriman Al-Qur'an ke daerah yang paling membutuhkan."
+         },
+         "division" : "Education",
+         "integration" : {
+            "heading" : "Bacaan yang menyatu dengan program lain.",
+            "intro" : "Satu mushaf bekerja bersama rumah ibadah, sekolah, pengasuhan, dan penguatan komunitas.",
+            "items" : [
+               {
+                  "desc" : "Rumah ibadah yang baru direnovasi menjadi tempat mushaf-mushaf baru digunakan bersama.",
+                  "division" : "Education",
+                  "title" : "Ekspedisi 100 Kubah: perpustakaan masjid"
+               },
+               {
+                  "desc" : "Sekolah yang aktif menjadi kanal penyaluran mushaf dan bahan bacaan keagamaan.",
+                  "division" : "Education",
+                  "title" : "Lentera Indonesia: literasi anak"
+               },
+               {
+                  "desc" : "Mushaf dan pembinaan menjadi bagian dari pengasuhan anak yatim.",
+                  "division" : "Islamic World",
+                  "title" : "Khafalah for Yatim: pendampingan anak"
+               },
+               {
+                  "desc" : "Kebutuhan bahan bacaan keagamaan di wilayah terdampak ikut dipenuhi bersama program lain.",
+                  "division" : "Islamic World",
+                  "title" : "Water & Masjid Gaza"
+               },
+               {
+                  "desc" : "Pengadaan mushaf dan tas pelindung dapat melibatkan pengrajin lokal.",
+                  "division" : "Economic Empowerment",
+                  "title" : "Kantong UMKM"
+               },
+               {
+                  "desc" : "Ruang ibadah dan pembinaan memberi dukungan moral bagi pasien dan keluarga.",
+                  "division" : "Health",
+                  "title" : "Ketenangan spiritual"
+               }
+            ],
+            "note" : "Contoh rantai: mushaf dan pembinaan di masjid menghidupkan kembali perpustakaan serta TPQ (Ekspedisi 100 Kubah), melengkapi literasi anak (Lentera Indonesia), mendampingi anak yatim (Islamic World), dan menghadirkan ketenangan bagi keluarga yang sedang pulih (Health)."
+         },
+         "lead" : "Pengadaan dan distribusi Al-Qur'an ke seluruh Indonesia — agar bahan bacaan utama umat sampai ke pelosok, pondok, sekolah, dan rumah ibadah.",
+         "name" : "Quran for Peace",
+         "nameHtml" : "Quran for <span>Peace</span>",
+         "num" : 13,
+         "outcomes" : [
+            {
+               "text" : "Al-Qur'an sampai ke sekolah, pesantren, masjid, dan keluarga yang membutuhkan.",
+               "title" : "Mushaf terdistribusi"
+            },
+            {
+               "text" : "Guru ngaji dan pengurus masjid punya bahan yang cukup untuk pembinaan.",
+               "title" : "Ruang belajar aktif"
+            },
+            {
+               "text" : "Anak-anak bisa membaca dan menghafal tanpa harus bergiliran.",
+               "title" : "Satu orang satu mushaf"
+            },
+            {
+               "text" : "Relawan dan lembaga lokal terlibat dalam pendataan dan penyaluran.",
+               "title" : "Jaringan lokal bergerak"
+            }
+         ],
+         "programs" : [
+            {
+               "desc" : "Pengadaan dan distribusi Al-Qur'an ke seluruh Indonesia, menjangkau sekolah, pesantren, masjid, dan keluarga.",
+               "en" : "Edaran Al-Qur'an Seluruh Indonesia",
+               "focus" : "Distribusi Al-Qur'an ke seluruh negeri",
+               "name" : "Quran for Peace"
+            }
+         ],
+         "sdgs" : [
+            4,
+            5,
+            10,
+            17
+         ],
+         "short" : "Distribusi Al-Qur'an ke seluruh Indonesia.",
+         "slug" : "quran-for-peace",
+         "tagline" : "Al-Qur'an yang sampai, hati yang terpaut."
+      },
+      {
+         "about" : {
+            "heading" : "Ketika air bersih datang, kehidupan mulai lagi.",
+            "paras" : [
+               "Di Gaza, air bersih adalah kebutuhan paling mendesak sekaligus paling rapuh: jaringan rusak, sumber tercemar, dan keluarga harus berjalan jauh setiap hari untuk mendapat air yang belum tentu layak.",
+               "Pilar Water & Clean Water Access menghadirkan dua solusi yang saling melengkapi: tangki air berkapasitas 5.000 liter untuk kebutuhan cepat di titik pengungsian, dan sumur bor sedalam sekitar 50 meter dengan fasilitas distribusi agar komunitas punya sumber air sendiri.",
+               "Setiap fasilitas dibangun bersama mitra lokal dan dirancang untuk bisa dirawat warga — karena air yang berfungsi hari ini harus terus mengalir setelah bantuan datang dan pergi."
+            ]
+         },
+         "cta" : {
+            "eyebrow" : "Mulai dari satu sumber",
+            "heading" : "Satu titik air bersih menghidupkan satu komunitas.",
+            "text" : "Dukung pembangunan satu tangki air bersih atau sumur bor di komunitas Gaza yang paling membutuhkan."
+         },
+         "division" : "Islamic World",
+         "integration" : {
+            "heading" : "Air bersih membuka jalan bagi pilar lain.",
+            "intro" : "Satu titik air bersih mengubah banyak hal sekaligus: kesehatan, pekerjaan, sekolah, dan keselamatan keluarga.",
+            "items" : [
+               {
+                  "desc" : "Pasokan air yang stabil membuka kebun, ternak, dan usaha kecil yang selama ini tertahan.",
+                  "division" : "Economic Empowerment",
+                  "title" : "Kebun & usaha kecil hidup"
+               },
+               {
+                  "desc" : "Air layak menekan diare, infeksi kulit, dan penyakit yang dibawa air tercemar.",
+                  "division" : "Environment",
+                  "title" : "Health: penyakit berbasis air"
+               },
+               {
+                  "desc" : "Tangki dan sumur bekerja bersama jamban layak serta cuci tangan agar manfaatnya bertahan.",
+                  "division" : "Environment",
+                  "title" : "WASH: sanitasi & kebiasaan higienis"
+               },
+               {
+                  "desc" : "Air bersih untuk mencuci, memasak, dan dapur umum menjaga pangan tetap aman dikonsumsi.",
+                  "division" : "Food Security",
+                  "title" : "Dapur umum & pangan layak"
+               },
+               {
+                  "desc" : "Anak tidak lagi mengambil waktu belajar untuk mengangkut air; sekolah punya air untuk sanitasi.",
+                  "division" : "Education",
+                  "title" : "Kelas & MCK sekolah"
+               },
+               {
+                  "desc" : "Fasilitas air di sekitar ruang ibadah melayani wudu sekaligus kebutuhan warga sekitarnya.",
+                  "division" : "Islamic World",
+                  "title" : "Masjid & ruang ibadah"
+               }
+            ],
+            "note" : "Contoh rantai: tangki dan sumur bor menyalakan kebun serta usaha kecil (Economic Empowerment), menurunkan penyakit berbasis air (Health), memenuhi dapur umum (Food Security), membuka MCK sekolah (Education), dan menghidupkan wudu masjid (Islamic World)."
+         },
+         "lead" : "Air bersih untuk Gaza: tangki penampungan yang mengisi ulang kehidupan warga dan sumur bor yang menyediakan sumber air berkelanjutan di tengah krisis.",
+         "name" : "Water & Clean Water Access",
+         "nameHtml" : "Water &amp; Clean <span>Water Access</span>",
+         "num" : 14,
+         "outcomes" : [
+            {
+               "text" : "Tangki 5.000 liter memberi pasokan harian yang terukur bagi warga di titik pengungsian.",
+               "title" : "Air layak dalam jangkauan"
+            },
+            {
+               "text" : "Sumur bor sekitar 50 meter dengan fasilitas distribusi mengurangi ketergantungan pada pasokan darurat.",
+               "title" : "Sumber air berkelanjutan"
+            },
+            {
+               "text" : "Perempuan dan anak tidak lagi menempuh jarak jauh setiap hari untuk mencari air.",
+               "title" : "Waktu warga terhemat"
+            },
+            {
+               "text" : "Fasilitas dirawat bersama warga dan mitra lokal agar tetap berfungsi setelah serah terima.",
+               "title" : "Dikelola warga setempat"
+            }
+         ],
+         "programs" : [
+            {
+               "desc" : "Pengadaan dan distribusi tangki air bersih berkapasitas 5.000 liter untuk masyarakat Gaza yang kehilangan akses air layak.",
+               "en" : "Tangki Air Bersih 5.000 Liter",
+               "focus" : "Kebutuhan air mendesak di titik pengungsian",
+               "name" : "Water Tank"
+            },
+            {
+               "desc" : "Pemboran sumur air sedalam sekitar 50 meter beserta fasilitas distribusi agar komunitas memiliki sumber air bersih yang bertahan lama.",
+               "en" : "Sumur Bor & Fasilitas Distribusi",
+               "focus" : "Sumber air berkelanjutan",
+               "name" : "Drilling Water Well"
+            }
+         ],
+         "sdgs" : [
+            1,
+            3,
+            10,
+            17
+         ],
+         "short" : "Tangki penampungan dan sumur bor air bersih untuk komunitas Gaza yang kehilangan akses air layak.",
+         "slug" : "water-access",
+         "tagline" : "Air bersih, kehidupan yang kembali mengalir."
+      },
+      {
+         "about" : {
+            "heading" : "Perang bisa menutup sekolah, bukan harapan anak.",
+            "paras" : [
+               "Anak-anak Gaza tumbuh di bawah suara pesawat dan di dalam tenda darurat. Kehilangan orang tua dan rutinitas belajar membuat mereka rentan — bukan hanya secara ekonomi, tetapi juga pada perkembangan jiwa dan masa depannya.",
+               "Pilar Education & Child Development menjaga dua hal sekaligus: nafkah dan martabat anak yatim melalui kafalah berupa bantuan tunai, serta kelangsungan belajar melalui paket sekolah berisi perlengkapan yang mereka butuhkan.",
+               "Keduanya dikerjakan bersama guru, pengurus kamp, dan keluarga pengasuh — agar bantuan sampai ke anak yang paling layak menerima dan terlihat manfaatnya di ruang kelas."
+            ]
+         },
+         "cta" : {
+            "eyebrow" : "Mulai dari satu anak",
+            "heading" : "Sekolah boleh tertutup, harapan anak tidak.",
+            "text" : "Dukung kafalah untuk anak yatim atau kirim paket sekolah bagi anak-anak Gaza yang kembali ke kelas."
+         },
+         "division" : "Islamic World",
+         "integration" : {
+            "heading" : "Masa depan anak dirajut lintas pilar.",
+            "intro" : "Pendidikan anak Gaza tidak berhenti di buku. Ia ditopang pangan, kesehatan, tempat tinggal, dan ruang bermain yang aman.",
+            "items" : [
+               {
+                  "desc" : "Keterampilan dan literasi anak hari ini menyiapkan pemuda yang berdaya di masa depan.",
+                  "division" : "Economic Empowerment",
+                  "title" : "Masa depan pemuda"
+               },
+               {
+                  "desc" : "Pemeriksaan kesehatan menangkap masalah gizi dan penyakit lebih awal.",
+                  "division" : "Environment",
+                  "title" : "Health: layanan kesehatan anak"
+               },
+               {
+                  "desc" : "Air bersih dan sanitasi layak di sekolah menjaga anak tetap sehat dan hadir di kelas.",
+                  "division" : "Environment",
+                  "title" : "Air bersih & MCK sekolah"
+               },
+               {
+                  "desc" : "Anak yang kenyang lebih siap belajar dan bermain seharian.",
+                  "division" : "Food Security",
+                  "title" : "Pangan harian anak"
+               },
+               {
+                  "desc" : "Ruang kelas sementara memberi anak tempat belajar yang aman dan teratur.",
+                  "division" : "Education",
+                  "title" : "Sekolah Harapan Gaza"
+               },
+               {
+                  "desc" : "Rumah ibadah di kamp menjadi titik kegiatan belajar dan penguatan sosial bagi anak dan keluarga.",
+                  "division" : "Islamic World",
+                  "title" : "Masjid & kegiatan anak"
+               }
+            ],
+            "note" : "Contoh rantai: Kafalah dan paket sekolah menjaga anak tetap belajar; gizi hariannya dari dapur Food Security, layanan kesehatannya dari Health, air & MCK dari WASH, dan ruang bermain serta pendampingan spiritual dari masjid (Islamic World)."
+         },
+         "lead" : "Anak-anak Gaza tetap butuh sekolah, perlengkapan belajar, dan rasa aman. Pilar ini menghadirkan kafalah bagi anak yatim serta paket sekolah agar pendidikan mereka tidak berhenti di tengah perang.",
+         "name" : "Education & Child Development",
+         "nameHtml" : "Education &amp; Child <span>Development</span>",
+         "num" : 15,
+         "outcomes" : [
+            {
+               "text" : "Kafalah tunai membantu keluarga pengasuh memenuhi kebutuhan dasar dan pendidikan anak.",
+               "title" : "Anak yatim terjamin"
+            },
+            {
+               "text" : "Paket sekolah memastikan setiap anak punya perlengkapan layak untuk memulai kelas.",
+               "title" : "Anak siap kembali belajar"
+            },
+            {
+               "text" : "Kegiatan belajar tetap berjalan di kamp pengungsian bersama guru-guru setempat.",
+               "title" : "Belajar tidak berhenti"
+            },
+            {
+               "text" : "Anak merasa diperhatikan dan punya rutinitas yang menopang tumbuh kembangnya.",
+               "title" : "Harapan anak terjaga"
+            }
+         ],
+         "programs" : [
+            {
+               "desc" : "Pemberian kafalah berupa bantuan tunai (fresh money) kepada anak-anak yatim di Gaza untuk memenuhi kebutuhan harian dan pendidikan mereka.",
+               "en" : "Kafalah Anak Yatim",
+               "focus" : "Dukungan tunai & pendampingan anak yatim",
+               "name" : "Khafalah for Yatim"
+            },
+            {
+               "desc" : "Paket sekolah berisi tas, buku, dan alat tulis untuk anak-anak Gaza agar bisa kembali belajar dengan layak.",
+               "en" : "Paket Sekolah",
+               "focus" : "Perlengkapan belajar anak",
+               "name" : "Back to School"
+            }
+         ],
+         "sdgs" : [
+            1,
+            4,
+            10,
+            17
+         ],
+         "short" : "Kafalah untuk anak yatim dan paket sekolah agar anak-anak Gaza tetap belajar dan tumbuh.",
+         "slug" : "education-child-development",
+         "tagline" : "Masa depan anak Gaza tetap menyala."
+      },
+      {
+         "about" : {
+            "heading" : "Setelah bertahan, warga berhak kembali punya rumah.",
+            "paras" : [
+               "Gelombang pengungsian meninggalkan Gaza dengan pertanyaan paling mendasar: ke mana warga akan kembali? Pilar Gaza Recovery & Reconstruction menjawabnya dengan membangun ruang yang layak — bukan sekadar tenda, tetapi hunian dengan layanan dasar.",
+               "Kami memulihkan empat kebutuhan inti dalam satu kawasan terpadu: Gaza Hope Village sebagai perkampungan sementara bagi pengungsi, Sekolah Harapan Gaza untuk anak-anak, Masjid Gaza sebagai pusat ibadah dan komunitas, serta infrastruktur pendukung seperti jalan, air, dan penerangan.",
+               "Pembangunan dirancang sederhana, cepat berdiri, dan bisa dikelola warga. Tujuannya bukan hanya memindahkan orang dari tenda, tetapi memulihkan kehidupan bersama yang aman dan bermartabat."
+            ]
+         },
+         "cta" : {
+            "eyebrow" : "Mulai dari satu rumah",
+            "heading" : "Rumah adalah awal dari pulihnya satu kota.",
+            "text" : "Dukung pembangunan hunian terpadu, sekolah sementara, masjid, atau infrastruktur dasar di Gaza."
+         },
+         "division" : "Islamic World",
+         "integration" : {
+            "heading" : "Kampung yang berdiri butuh banyak tangan.",
+            "intro" : "Satu kawasan hunian adalah titik temu semua divisi: air, pangan, layanan kesehatan, sekolah, mata pencaharian, dan ruang ibadah.",
+            "items" : [
+               {
+                  "desc" : "Pembangunan hunian dan fasilitasnya membuka kerja bagi tukang, pemasok bahan, dan usaha warga kamp.",
+                  "division" : "Economic Empowerment",
+                  "title" : "Mata pencaharian warga"
+               },
+               {
+                  "desc" : "Sumur, tangki, dan saluran sanitasi dipasang menyatu dengan hunian agar layak dihuni.",
+                  "division" : "Environment",
+                  "title" : "Air bersih & sanitasi kawasan"
+               },
+               {
+                  "desc" : "Ruang layanan kesehatan dasar disiapkan dekat dengan hunian agar warga tidak perlu menempuh jauh.",
+                  "division" : "Environment",
+                  "title" : "Health: layanan di kamp"
+               },
+               {
+                  "desc" : "Dapur komunitas di kawasan hunian menjaga pasokan pangan bergizi bagi penghuni.",
+                  "division" : "Food Security",
+                  "title" : "Dapur gizi & pangan"
+               },
+               {
+                  "desc" : "Sekolah dan ruang bermain menjadi bagian dari rencana kawasan, bukan tambahan belakangan.",
+                  "division" : "Education",
+                  "title" : "Sekolah & ruang bermain"
+               },
+               {
+                  "desc" : "Masjid sementara menjaga ruang ibadah dan koordinasi sosial warga kamp.",
+                  "division" : "Islamic World",
+                  "title" : "Masjid & ruang ibadah"
+               }
+            ],
+            "note" : "Contoh rantai: hunian, sekolah, masjid, dan infrastruktur menjadi tulang punggung kampung; warga mulai berusaha (Economic Empowerment), air & sanitasi mengalir (Environment), dapur gizi buka (Food Security), dan anak kembali belajar (Education)."
+         },
+         "lead" : "Gaza tidak hanya butuh bantuan darurat; ia butuh tempat untuk kembali hidup. Pilar ini membangun hunian terpadu, sekolah, masjid, dan infrastruktur dasar bagi para pengungsi.",
+         "name" : "Gaza Recovery & Reconstruction",
+         "nameHtml" : "Gaza Recovery &amp; <span>Reconstruction</span>",
+         "num" : 16,
+         "outcomes" : [
+            {
+               "text" : "Pengungsi berpindah dari tenda ke hunian sementara yang lebih aman dan terlindungi.",
+               "title" : "Keluarga punya tempat layak"
+            },
+            {
+               "text" : "Sekolah sementara menghidupkan lagi rutinitas belajar anak-anak di kamp.",
+               "title" : "Anak kembali ke kelas"
+            },
+            {
+               "text" : "Masjid sementara menjadi ruang ibadah dan titik kumpul warga kamp.",
+               "title" : "Ibadah & komunitas pulih"
+            },
+            {
+               "text" : "Infrastruktur dasar menyambungkan hunian dengan air, penerangan, dan sanitasi.",
+               "title" : "Kawasan berfungsi lagi"
+            }
+         ],
+         "programs" : [
+            {
+               "desc" : "Membangun Gaza Integrated Shelter — perkampungan sementara yang layak bagi para pengungsi Gaza beserta fasilitas dasarnya.",
+               "en" : "Hunian Terpadu",
+               "focus" : "Perkampungan sementara & layanan dasar",
+               "name" : "Gaza Hope Village"
+            },
+            {
+               "desc" : "Membangun sekolah sementara untuk anak-anak Gaza agar pendidikan mereka berjalan terus.",
+               "en" : "Sekolah Sementara",
+               "focus" : "Ruang belajar anak",
+               "name" : "Sekolah Harapan Gaza"
+            },
+            {
+               "desc" : "Membangun masjid sementara untuk kebutuhan ibadah warga di kamp-kamp pengungsian Gaza.",
+               "en" : "Masjid Sementara",
+               "focus" : "Pusat ibadah & komunitas",
+               "name" : "Masjid Gaza"
+            },
+            {
+               "desc" : "Membangun infrastruktur dasar dan pemulihan di Gaza — jalan, penerangan, air, dan sanitasi — agar kawasan hunian kembali berfungsi.",
+               "en" : "Infrastruktur & Pemulihan Dasar",
+               "focus" : "Jalan, air, listrik, sanitasi",
+               "name" : "Infrastruktur"
+            }
+         ],
+         "sdgs" : [
+            1,
+            8,
+            9,
+            10,
+            17
+         ],
+         "short" : "Hunian, sekolah, masjid, dan infrastruktur dasar untuk membangun kembali kehidupan di Gaza.",
+         "slug" : "gaza-recovery",
+         "tagline" : "Dari puing menjadi kampung yang layak."
+      },
+      {
+         "about" : {
+            "heading" : "Lapar tidak bisa ditunda sampai bantuan tiba.",
+            "paras" : [
+               "Di kamp-kamp pengungsian Gaza, antrean untuk sepiring makanan menjadi pemandangan harian. Sebagian keluarga tidak lagi punya dapur atau bahan bakar untuk memasak sendiri.",
+               "Pilar Daily Needs & Food Assistance bekerja lewat tiga pintu: dapur umum yang memasak massal di kamp, distribusi makanan siap santap (hot meals) bagi yang tidak bisa mengolah bahan mentah, dan paket bahan pokok untuk keluarga yang masih bisa memasak sendiri.",
+               "Semua dikelola bersama relawan lokal dan dapur di kamp — memastikan porsi bergizi, halal, dan hangat sampai di tangan penerima setiap harinya."
+            ]
+         },
+         "cta" : {
+            "eyebrow" : "Mulai dari satu porsi",
+            "heading" : "Satu porsi hangat menahan satu hari yang berat.",
+            "text" : "Dukung dapur umum, distribusi hot meals, atau satu boks bahan pokok untuk keluarga di Gaza."
+         },
+         "division" : "Islamic World",
+         "integration" : {
+            "heading" : "Pangan yang hangat menyambung ke banyak layanan.",
+            "intro" : "Dapur umum bukan hanya tempat memasak; ia titik temu gizi, kesehatan, usaha warga, dan kebersihan lingkungan.",
+            "items" : [
+               {
+                  "desc" : "Dapur menyerap tenaga kerja serta bahan baku dari pemasok dan petani di sekitar.",
+                  "division" : "Economic Empowerment",
+                  "title" : "Dapur jadi usaha lokal"
+               },
+               {
+                  "desc" : "Porsi bergizi mendukung pasien dan kelompok rentan yang sedang menjalani pengobatan.",
+                  "division" : "Environment",
+                  "title" : "Health: gizi & pemulihan"
+               },
+               {
+                  "desc" : "Air bersih untuk memasak dan pengelolaan sisa bahan ditekan agar dapur tetap higienis.",
+                  "division" : "Environment",
+                  "title" : "WASH: air bersih & minim sampah"
+               },
+               {
+                  "desc" : "Paket bahan pokok untuk dibawa pulang melengkapi porsi matang yang dimakan hari itu.",
+                  "division" : "Food Security",
+                  "title" : "Box of Happiness"
+               },
+               {
+                  "desc" : "Porsi bergizi menopang konsentrasi dan kehadiran anak di sekolah.",
+                  "division" : "Education",
+                  "title" : "Anak kenyang, kelas fokus"
+               },
+               {
+                  "desc" : "Dapur di sekitar masjid menghidupkan nilai berbagi dan gotong royong warga.",
+                  "division" : "Islamic World",
+                  "title" : "Dapur masjid & berbagi"
+               }
+            ],
+            "note" : "Contoh rantai: Dapur Umum, Hot Meals, dan Box of Happiness memasak bahan lokal; dapurnya dikelola kader warga (Economic Empowerment), air bersihnya dari WASH, anak yang kenyang fokus belajar (Education), dan dapur masjid ikut berbagi (Islamic World)."
+         },
+         "lead" : "Setiap hari keluarga di kamp pengungsian harus mencari makan. Pilar ini memastikan porsi hangat, dapur umum yang memasak, dan paket sembako sampai kepada yang paling membutuhkan.",
+         "name" : "Daily Needs & Food Assistance",
+         "nameHtml" : "Daily Needs &amp; <span>Food Assistance</span>",
+         "num" : 17,
+         "outcomes" : [
+            {
+               "text" : "Pengungsi menerima makanan siap santap yang bergizi dan halal setiap hari.",
+               "title" : "Porsi hangat setiap hari"
+            },
+            {
+               "text" : "Dapur massal di kamp memasak secara terukur untuk memenuhi kebutuhan pangan harian.",
+               "title" : "Dapur umum berkelanjutan"
+            },
+            {
+               "text" : "Paket bahan pokok membantu keluarga yang bisa memasak sendiri bertahan beberapa waktu.",
+               "title" : "Keluarga punya stok"
+            },
+            {
+               "text" : "Warga kamp terlibat sebagai relawan dapur dan distribusi, sekaligus menjaga martabat penerima.",
+               "title" : "Relawan lokal bergerak"
+            }
+         ],
+         "programs" : [
+            {
+               "desc" : "Memasak di dapur umum untuk kebutuhan pangan para pengungsi Gaza — mengolah bahan mentah menjadi porsi siap santap.",
+               "en" : "Dapur Umum",
+               "focus" : "Dapur massal di kamp pengungsian",
+               "name" : "Dapur Umum Gaza"
+            },
+            {
+               "desc" : "Menyalurkan makanan siap santap (hot meals) kepada masyarakat Gaza yang membutuhkan.",
+               "en" : "Makanan Siap Santap",
+               "focus" : "Distribusi harian",
+               "name" : "Hot Meals"
+            },
+            {
+               "desc" : "Memberikan paket bahan pokok untuk pangan satu keluarga di Gaza, agar keluarga bisa memasak sendiri.",
+               "en" : "Paket Sembako (BOH)",
+               "focus" : "Bahan pokok satu keluarga",
+               "name" : "Box of Happiness"
+            }
+         ],
+         "sdgs" : [
+            1,
+            2,
+            3,
+            12,
+            17
+         ],
+         "short" : "Dapur umum, makanan siap santap, dan paket sembako untuk memenuhi pangan pengungsi Gaza.",
+         "slug" : "daily-needs",
+         "tagline" : "Porsi hangat untuk hari yang tidak pasti."
+      },
+      {
+         "about" : {
+            "heading" : "Merawat luka, mengembalikan langkah.",
+            "paras" : [
+               "Sistem kesehatan Gaza runtuh. Rumah sakit penuh, tenaga medis terbatas, dan banyak korban tidak mendapat operasi atau pemeriksaan lanjutan. Penyandang disabilitas — yang jumlahnya bertambah karena perang — paling tertinggal.",
+               "Pilar Medical & Disability Support bekerja di dua lini: layanan medis langsung melalui klinik sementara, pemeriksaan kesehatan, dan operasi bagi korban; serta dukungan disabilitas melalui kaki palsu, kursi roda, dan tongkat bagi mereka yang membutuhkan.",
+               "Setiap tindakan dikerjakan tenaga medis dan relawan terlatih di kamp, mengikuti rujukan yang jelas — agar pertolongan cepat sampai dan pemulihan bisa dilanjutkan."
+            ]
+         },
+         "cta" : {
+            "eyebrow" : "Mulai dari satu pasien",
+            "heading" : "Satu operasi bisa memulihkan satu langkah.",
+            "text" : "Dukung klinik sementara, operasi, atau alat bantu seperti kaki palsu, kursi roda, dan tongkat bagi penyandang disabilitas Gaza."
+         },
+         "division" : "Islamic World",
+         "integration" : {
+            "heading" : "Kesehatan dibangun bersama lintas layanan.",
+            "intro" : "Klinik yang bekerja ditopang air bersih, gizi, sanitasi, serta ruang ibadah yang tenang bagi pasien dan keluarga.",
+            "items" : [
+               {
+                  "desc" : "Warga kamp dilatih menjadi kader kesehatan dan terlibat dalam distribusi alat bantu.",
+                  "division" : "Economic Empowerment",
+                  "title" : "Kader lokal & alat bantu"
+               },
+               {
+                  "desc" : "Air layak dan jamban bersih mencegah penyakit yang memenuhi klinik.",
+                  "division" : "Environment",
+                  "title" : "WASH: air bersih & sanitasi"
+               },
+               {
+                  "desc" : "Skrining dan edukasi komunitas menekan jumlah kasus baru di kamp.",
+                  "division" : "Environment",
+                  "title" : "Health: cegah sebelum sakit"
+               },
+               {
+                  "desc" : "Porsi bergizi menopang pasien pascaoperasi dan penyandang disabilitas dalam pemulihan.",
+                  "division" : "Food Security",
+                  "title" : "Gizi untuk pemulihan"
+               },
+               {
+                  "desc" : "Kesadaran disabilitas di sekolah membantu anak penyandang disabilitas tetap belajar.",
+                  "division" : "Education",
+                  "title" : "Sekolah ramah anak"
+               },
+               {
+                  "desc" : "Rumah ibadah menjadi simpul informasi, relawan, dan dukungan bagi keluarga yang merawat pasien.",
+                  "division" : "Islamic World",
+                  "title" : "Dukungan moral di masjid"
+               }
+            ],
+            "note" : "Contoh rantai: klinik dan operasi memulihkan warga; kader lokal serta alat bantu dilanjutkan Economic Empowerment, air bersih & sanitasi mencegah penyakit (Environment), gizi pemulihan dari Food Security, dan sekolah ramah anak menampung mereka kembali (Education)."
+         },
+         "lead" : "Perang meninggalkan luka dan disabilitas. Pilar ini menghadirkan klinik sementara, operasi, pemeriksaan kesehatan, serta alat bantu seperti kaki palsu, kursi roda, dan tongkat bagi penyandang disabilitas Gaza.",
+         "name" : "Medical & Disability Support",
+         "nameHtml" : "Medical &amp; <span>Disability Support</span>",
+         "num" : 18,
+         "outcomes" : [
+            {
+               "text" : "Klinik sementara memberi akses pemeriksaan dan pengobatan dasar di kamp.",
+               "title" : "Layanan medis dekat"
+            },
+            {
+               "text" : "Korban mendapat tindakan bedah yang dibutuhkan untuk menyelamatkan dan memulihkan fungsi tubuh.",
+               "title" : "Operasi terselenggara"
+            },
+            {
+               "text" : "Penyandang disabilitas memperoleh kaki palsu, kursi roda, atau tongkat untuk kembali bergerak.",
+               "title" : "Mobilitas kembali"
+            },
+            {
+               "text" : "Pemeriksaan kesehatan menangkap kondisi yang perlu ditangani lebih lanjut.",
+               "title" : "Penyakit terdeteksi dini"
+            }
+         ],
+         "programs" : [
+            {
+               "desc" : "Mendirikan klinik sementara di kamp-kamp pengungsian Gaza untuk melayani kebutuhan medis dasar warga.",
+               "en" : "Klinik Sementara",
+               "focus" : "Layanan primer di kamp",
+               "name" : "Medical Clinic"
+            },
+            {
+               "desc" : "Mengadakan pemeriksaan kesehatan bagi masyarakat Gaza untuk deteksi dini dan rujukan yang tepat.",
+               "en" : "Pemeriksaan Kesehatan",
+               "focus" : "Skrining & rujukan",
+               "name" : "Medical Check Up"
+            },
+            {
+               "desc" : "Mengadakan operasi bagi korban genosida yang membutuhkan tindakan bedah.",
+               "en" : "Operasi Medis",
+               "focus" : "Korban genosida",
+               "name" : "Medical Surgery"
+            },
+            {
+               "desc" : "Memberikan kaki palsu kepada penyandang disabilitas di Gaza agar bisa kembali beraktivitas.",
+               "en" : "Prostetik Kaki",
+               "focus" : "Pemulihan mobilitas",
+               "name" : "Kaki Palsu"
+            },
+            {
+               "desc" : "Memberikan kursi roda kepada penyandang disabilitas Gaza untuk mobilitas harian yang layak.",
+               "en" : "Kursi Roda",
+               "focus" : "Mobilitas harian",
+               "name" : "Wheel Chair"
+            },
+            {
+               "desc" : "Memberikan tongkat alat bantu jalan kepada pengungsi Gaza yang membutuhkan.",
+               "en" : "Tongkat Bantu Jalan",
+               "focus" : "Alat bantu jalan",
+               "name" : "Crutches"
+            }
+         ],
+         "sdgs" : [
+            1,
+            3,
+            10,
+            17
+         ],
+         "short" : "Klinik sementara, operasi, pemeriksaan, serta alat bantu untuk korban dan penyandang disabilitas Gaza.",
+         "slug" : "medical-support",
+         "tagline" : "Kesehatan sampai, gerak kembali pulih."
+      },
+      {
+         "about" : {
+            "heading" : "Dingin di kamp tenda bisa mematikan.",
+            "paras" : [
+               "Kamp-kamp pengungsi Gaza berdiri di atas tanah terbuka dan beratap terpal. Ketika musim dingin datang, hujan, angin, dan suhu malam menjadi ancaman nyata — terutama untuk bayi, lansia, dan keluarga tanpa pelindung yang layak.",
+               "Pilar Winter & Emergency Shelter Support memenuhi tiga kebutuhan perlindungan: jaket hangat untuk warga, selimut untuk tidur yang lebih aman, dan tenda lengkap dengan kebutuhan dasarnya seperti kasur, selimut, dan tikar.",
+               "Distribusi dilakukan sebelum dan selama musim dingin berdasarkan data keluarga paling rentan di kamp, memastikan bantuan sampai kepada yang benar-benar membutuhkan dan tidak menumpuk di satu titik."
+            ]
+         },
+         "cta" : {
+            "eyebrow" : "Mulai dari satu selimut",
+            "heading" : "Kehangatan kecil menahan satu musim dingin.",
+            "text" : "Dukung jaket hangat, selimut, atau satu tenda lengkap dengan perlengkapannya bagi keluarga pengungsi Gaza."
+         },
+         "division" : "Islamic World",
+         "integration" : {
+            "heading" : "Perlindungan musim dingin menyatu dengan layanan lain.",
+            "intro" : "Tenda, selimut, dan jaket bekerja paling kuat saat kamp punya air bersih, layanan kesehatan, pangan, dan ruang hangat bersama.",
+            "items" : [
+               {
+                  "desc" : "Perbaikan tenda, selimut, dan pakaian melibatkan penjahit serta usaha kecil di kamp.",
+                  "division" : "Economic Empowerment",
+                  "title" : "Jahit & perbaikan lokal"
+               },
+               {
+                  "desc" : "Layanan kesehatan memantau infeksi saluran napas dan penyakit kulit selama musim dingin.",
+                  "division" : "Environment",
+                  "title" : "Health: penyakit musim dingin"
+               },
+               {
+                  "desc" : "Air bersih dan sanitasi layak mencegah penyakit yang memburuk di cuaca dingin.",
+                  "division" : "Environment",
+                  "title" : "WASH: air hangat & sanitasi"
+               },
+               {
+                  "desc" : "Porsi hangat dari dapur umum melengkapi kehangatan selimut dan jaket.",
+                  "division" : "Food Security",
+                  "title" : "Pangan hangat"
+               },
+               {
+                  "desc" : "Anak tetap bisa belajar di sekolah sementara yang terlindung dari cuaca.",
+                  "division" : "Education",
+                  "title" : "Sekolah tetap berjalan"
+               },
+               {
+                  "desc" : "Rumah ibadah menjadi tempat berlindung dan berkumpul yang lebih hangat di musim dingin.",
+                  "division" : "Islamic World",
+                  "title" : "Ruang hangat di masjid"
+               }
+            ],
+            "note" : "Contoh rantai: jaket, selimut, dan tenda menahan dingin; jahitan dan perbaikan dikerjakan warga (Economic Empowerment), air hangat & sanitasi dari WASH, pangan hangat dari Food Security, dan ruang hangat di masjid (Islamic World)."
+         },
+         "lead" : "Hujan dan dingin di kamp tenda menambah penderitaan pengungsi. Pilar ini menyalurkan pakaian hangat, selimut, dan tenda beserta perlengkapan dasarnya untuk melindungi keluarga Gaza.",
+         "name" : "Winter & Emergency Shelter Support",
+         "nameHtml" : "Winter &amp; Emergency <span>Shelter Support</span>",
+         "num" : 19,
+         "outcomes" : [
+            {
+               "text" : "Jaket dan selimut menurunkan risiko penyakit akibat suhu dingin.",
+               "title" : "Warga terlindungi dari dingin"
+            },
+            {
+               "text" : "Keluarga punya hunian darurat yang lebih aman beserta perlengkapannya.",
+               "title" : "Tenda layak berdiri"
+            },
+            {
+               "text" : "Bayi, lansia, dan keluarga tanpa pelindung mendapat bantuan lebih dulu.",
+               "title" : "Keluarga rentan diprioritaskan"
+            }
+         ],
+         "programs" : [
+            {
+               "desc" : "Memberikan jaket kepada para pengungsi Gaza untuk melindungi mereka dari suhu dingin.",
+               "en" : "Jaket Musim Dingin",
+               "focus" : "Perlindungan tubuh",
+               "name" : "Pakaian Hangat"
+            },
+            {
+               "desc" : "Memberikan selimut kepada masyarakat Gaza untuk menghadapi malam-malam dingin di kamp.",
+               "en" : "Selimut",
+               "focus" : "Kehangatan malam",
+               "name" : "Blanket"
+            },
+            {
+               "desc" : "Memberikan tenda beserta kebutuhan lainnya — kasur, selimut, tikar, dan perlengkapan dasar.",
+               "en" : "Tenda & Perlengkapan",
+               "focus" : "Hunian darurat",
+               "name" : "Tenda"
+            }
+         ],
+         "sdgs" : [
+            1,
+            3,
+            10,
+            17
+         ],
+         "short" : "Jaket hangat, selimut, dan tenda untuk melindungi pengungsi Gaza di musim dingin dan situasi darurat.",
+         "slug" : "winter-shelter",
+         "tagline" : "Musim dingin tidak harus mematikan."
+      }
+   ]
+}
