@@ -527,8 +527,8 @@ HTML
 
   my $html = head_html(
     root => $root,
-    title => "Program Kerja — $TOTAL_DIVISIONS Divisi, $TOTAL_PILLARS Pilar, $TOTAL_PROGRAMS Program · MyFundAction Indonesia",
-    desc => "Program Kerja MyFundAction Indonesia: lima divisi, $TOTAL_PILLARS pilar, $TOTAL_PROGRAMS program — dari Economic Empowerment dan Environment sampai Food Security, Education, dan Islamic World.",
+    title => "Kebaikan yang Tumbuh dari Akar · Program Kerja MyFundAction Indonesia",
+    desc => "Program Kerja MyFundAction Indonesia mendampingi warga membangun keterampilan, layanan dasar, dan penghidupan yang bertahan setelah program selesai — dari desa dan pemuda sampai air bersih, pangan, sekolah, dan pemulihan Gaza.",
     body_class => 'page-home'
   ) . header_html(root => $root, active => 'beranda') . "\n" . $body . "\n" . footer_html(root => $root);
   write_file("$ROOT/index.html", $html);
@@ -694,7 +694,7 @@ HTML
   my $html = head_html(
     root => $root,
     title => "Tentang — Program Kerja · MyFundAction Indonesia",
-    desc => "Tentang Program Kerja MyFundAction Indonesia: lima divisi, $TOTAL_PILLARS pilar, $TOTAL_PROGRAMS program, theory of change, prinsip, dan alur pendampingan 24 bulan.",
+    desc => "Tentang Program Kerja MyFundAction Indonesia: cara kami bekerja, theory of change, prinsip kerja, dan alur pendampingan menuju komunitas yang mandiri.",
     body_class => 'page-tentang'
   ) . header_html(root => $root, active => 'tentang') . "\n" . $body . "\n" . footer_html(root => $root);
   write_file("$ROOT/tentang.html", $html);
@@ -823,8 +823,8 @@ HTML
 
   my $html = head_html(
     root => $root,
-    title => "Peta Semua Divisi — $TOTAL_DIVISIONS Divisi, $TOTAL_PILLARS Pilar, $TOTAL_PROGRAMS Program · Program Kerja MyFundAction",
-    desc => "Peta Semua Divisi Program Kerja MyFundAction Indonesia: $TOTAL_DIVISIONS divisi — Economic Empowerment, Environment, Food Security, Education, Islamic World — $TOTAL_PILLARS pilar, $TOTAL_PROGRAMS program.",
+    title => "Peta Semua Divisi · Program Kerja MyFundAction Indonesia",
+    desc => "Peta semua divisi Program Kerja MyFundAction Indonesia — Economic Empowerment, Environment, Food Security, Education, dan Islamic World — beserta pilar dan program di dalamnya.",
     body_class => 'page-program'
   ) . header_html(root => $root, active => 'program') . "\n" . $body . "\n" . footer_html(root => $root);
   write_file("$ROOT/program.html", $html);
@@ -1000,7 +1000,7 @@ HTML
 
     my $html = head_html(
       root => $root,
-      title => "Divisi " . $d->{name} . " — " . scalar(@ps) . " Pilar, $nprog Program · Program Kerja MyFundAction",
+      title => "Divisi " . $d->{name} . " · Program Kerja MyFundAction Indonesia",
       desc => "Divisi $d->{name} Program Kerja MyFundAction Indonesia: " . join(', ', map { $_->{name} } @ps) . ".",
       body_class => 'page-divisi'
     ) . header_html(root => $root, active => 'program', active_div => $d->{slug}) . "\n" . $body . "\n" . footer_html(root => $root);
@@ -1331,7 +1331,7 @@ HTML
     $desc = $p->{lead} if length($desc) < 40;
     my $html = head_html(
       root => $root,
-      title => "$p->{name} — Pilar $p->{num} · Program Kerja MyFundAction Indonesia",
+      title => "$p->{name} · Program Kerja MyFundAction Indonesia",
       desc => $desc,
       body_class => 'page-pillar'
     ) . header_html(root => $root, active => 'program', active_div => $div->{slug}) . "\n" . $body . "\n" . footer_html(root => $root);
