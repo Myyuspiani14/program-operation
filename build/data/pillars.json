@@ -118,10 +118,16 @@
                "name" : "Cek Kesehatan Gratis"
             },
             {
+               "desc" : "Intervensi kuratif dan tindakan operasi katarak bagi warga yang membutuhkan, agar penglihatan pulih dan aktivitas harian kembali normal.",
+               "en" : "Intervensi Kuratif & Operasi Katarak",
+               "focus" : "Tindakan operasi & pemulihan penglihatan",
+               "name" : "Operasi Katarak"
+            },
+            {
                "desc" : "Intervensi kuratif dan pendampingan kesehatan pasien secara personal — menemani pengobatan agar tidak berhenti di tengah jalan.",
                "en" : "Pendampingan Pasien Personal",
                "focus" : "Pendampingan pasien & akses kuratif",
-               "name" : "Tabung Kesehatan (Personal)"
+               "name" : "Tabung Kesehatan (Personal Intervensi)"
             }
          ],
          "sdgs" : [
@@ -245,6 +251,12 @@
                "en" : "Edukasi Perilaku Bersih & Sehat",
                "focus" : "Kebiasaan higiene & kesadaran warga",
                "name" : "Program PHBS"
+            },
+            {
+               "desc" : "Fasilitas penyediaan air minum gratis yang dikelola bersama komunitas, agar akses air layak minum tetap berjalan setelah pendampingan selesai.",
+               "en" : "Fasilitas Air Minum Gratis Komunitas",
+               "focus" : "Air minum gratis & dikelola warga",
+               "name" : "Program Decept Air Minum Gratis"
             }
          ],
          "sdgs" : [
