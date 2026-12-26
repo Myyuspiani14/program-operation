@@ -517,7 +517,7 @@ $strip        </div>
 
 @{[ cta_html(
   eyebrow => 'Mulai dari mana?',
-  heading => 'Satu <span>keputusan</span> baik, menghasilkan satu <span>ekosistem</span> berkelanjutan.',
+  heading => 'Satu <span>keputusan</span> baik, menghasilkan <span>ekosistem</span> berkelanjutan.',
   text => 'Pilih satu pilar, satu program, atau satu peran. Kami akan menyusun rencana bersama &mdash; dengan anggaran, indikator, dan laporan yang jelas.',
   buttons => qq{        @{[ donate_btn('btn btn-gold', 'Dukung Program') ]}\n        <a class="btn btn-outline" href="dashboard-myfundaction.html">Lihat Dashboard Dampak</a>}
 ) ]}
