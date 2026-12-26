@@ -143,7 +143,7 @@
       },
       {
          "about" : {
-            "heading" : "Air bersih bukan fasilitas. Ia fondasi.",
+            "heading" : "Air bersih bukan fasilitas, tapi fondasi.",
             "paras" : [
                "Satu sumur bisa mengubah lebih banyak hal daripada yang terlihat: anak-anak tidak lagi bolos karena mengambil air, ibu-ibu punya waktu untuk usaha, dan warga tidak lagi jatuh sakit karena air yang keruh.",
                "Pilar WASH bekerja di sepanjang rantai: sumber air, jaringan, penyimpanan, sanitasi, dan kebiasaan. Infrastruktur dibangun bersama warga — lalu pengelolanya disiapkan agar fasilitas tetap berfungsi setelah serah terima.",
@@ -256,7 +256,7 @@
                "desc" : "Fasilitas penyediaan air minum gratis yang dikelola bersama komunitas, agar akses air layak minum tetap berjalan setelah pendampingan selesai.",
                "en" : "Fasilitas Air Minum Gratis Komunitas",
                "focus" : "Air minum gratis & dikelola warga",
-               "name" : "Program Decept Air Minum Gratis"
+               "name" : "Program Depot Air Minum Gratis"
             }
          ],
          "sdgs" : [

@@ -16,7 +16,7 @@ make_path($PROG);
 make_path($DIV);
 
 my $JSON = JSON::PP->new->utf8(0);
-my $CAMPAIGN_URL = 'https://myfundaction.or.id/campaigns?category=zakat';
+my $CAMPAIGN_URL = 'https://myfundaction.or.id/campaigns';
 
 sub read_json {
   my ($file) = @_;
