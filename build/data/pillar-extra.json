@@ -20,8 +20,8 @@
    },
    "daily-needs" : {
       "image" : "assets/gaza-daily-needs-hero.jpg",
-      "imageAlt" : "Relawan menyajikan porsi makan hangat dari dapur umum kepada keluarga pengungsi di kamp tenda",
-      "imageCaption" : "Ilustrasi Daily Needs & Food Assistance: dapur umum menyajikan porsi hangat untuk keluarga pengungsi Gaza.",
+      "imageAlt" : "Relawan menyerahkan dua kotak makan hangat Sharing Hot Meals kepada seorang anak perempuan di depan tenda pengungsian",
+      "imageCaption" : "Ilustrasi Daily Needs & Food Assistance: paket Sharing Hot Meals dibagikan langsung kepada anak di kamp tenda.",
       "promises" : [
          {
             "text" : "Hot meals dari dapur umum bisa langsung dimakan warga yang tidak lagi punya dapur atau bahan bakar.",
@@ -39,8 +39,8 @@
    },
    "education-child-development" : {
       "image" : "assets/khafalah-for-yatim-hero.jpg",
-      "imageAlt" : "Ibu dan dua anaknya menerima tas sekolah dan paket bahan pokok dari relawan",
-      "imageCaption" : "Ilustrasi Education & Child Development: kafalah dan paket sekolah untuk anak-anak Gaza.",
+      "imageAlt" : "Dua relawan MyFundAction berfoto bersama empat anak penerima paket bantuan yang mengacungkan jempol",
+      "imageCaption" : "Ilustrasi Education & Child Development: penyaluran paket dukungan anak bersama relawan MyFundAction.",
       "promises" : [
          {
             "text" : "Kafalah tunai membantu keluarga pengasuh memenuhi pangan, tempat tinggal, dan kebutuhan harian anak.",
@@ -153,8 +153,8 @@
    },
    "medical-support" : {
       "image" : "assets/gaza-medical-hero.jpg",
-      "imageAlt" : "Dokter memeriksa seorang anak di klinik sementara kamp pengungsian sementara ibunya mendampingi",
-      "imageCaption" : "Ilustrasi Medical & Disability Support: pemeriksaan anak di klinik sementara kamp pengungsian.",
+      "imageAlt" : "Relawan mendampingi seorang anak perempuan di kursi rodanya dengan papan dukungan #JiwaBaik MyFundAction",
+      "imageCaption" : "Ilustrasi Medical & Disability Support: pendampingan dan bantuan alat bagi anak di Palestina.",
       "promises" : [
          {
             "text" : "Klinik sementara membawa pemeriksaan dan pengobatan dasar lebih dekat ke pengungsi.",
@@ -248,8 +248,8 @@
    },
    "winter-shelter" : {
       "image" : "assets/gaza-winter-shelter-hero.jpg",
-      "imageAlt" : "Relawan menyerahkan selimut dan jaket hangat kepada keluarga pengungsi di depan tenda kamp",
-      "imageCaption" : "Ilustrasi Winter & Emergency Shelter Support: selimut dan jaket hangat diserahkan di kamp tenda.",
+      "imageAlt" : "Relawan memegang spanduk Kehangatan untuk Palestina bersama seorang anak yang mengenakan jaket musim dingin di kamp tenda",
+      "imageCaption" : "Ilustrasi Winter & Emergency Shelter Support: paket perlengkapan musim dingin Kehangatan untuk Palestina diserahkan di kamp tenda.",
       "promises" : [
          {
             "text" : "Jaket dan selimut mengurangi risiko penyakit akibat suhu dingin, terutama bagi bayi dan lansia.",
