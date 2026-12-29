@@ -119,6 +119,8 @@ sub esc {
 
 sub write_file {
   my ($path, $content) = @_;
+  my ($dir) = $path =~ m{^(.*)/[^/]+$};
+  make_path($dir) if $dir;
   open my $fh, '>:encoding(UTF-8)', $path or die "Cannot write $path: $!";
   print $fh $content;
   close $fh;
@@ -134,7 +136,7 @@ sub donate_btn {
 
 sub head_html {
   my (%a) = @_;
-  my $root = $a{root} // '';
+  my $root = $a{root} // '/';
   my $t = esc($a{title});
   my $d = esc($a{desc});
   return <<"HTML";
@@ -161,7 +163,8 @@ HTML
 
 sub header_html {
   my (%a) = @_;
-  my $root = $a{root} // '';
+  my $root = $a{root} // '/';
+  my $home = $root eq '' ? '/' : $root;
   my $active = $a{active} // '';
   my $active_div = $a{active_div} // '';
 
@@ -172,7 +175,7 @@ sub header_html {
     $nprog += scalar @{ $_->{programs} } for @ps;
     my $cur = ($active_div eq $d->{slug}) ? ' is-current' : '';
     my $acur = ($active_div eq $d->{slug}) ? ' aria-current="page"' : '';
-    $drop .= qq{        <a class="nav-drop-link$cur" href="${root}divisi/$d->{slug}.html"$acur>\n};
+    $drop .= qq{        <a class="nav-drop-link$cur" href="${root}divisi/$d->{slug}"$acur>\n};
     $drop .= qq{          <span class="nd-num" aria-hidden="true">$d->{num}</span>\n};
     $drop .= qq{          <span class="nd-body"><b>} . esc($d->{name}) . qq{</b><small>} . scalar(@ps) . qq{ pilar &middot; $nprog program</small></span>\n};
     $drop .= qq{        </a>\n};
@@ -183,14 +186,14 @@ sub header_html {
         <button class="$prog_cls" type="button" aria-expanded="false" aria-controls="nav-prog-menu">Program <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="nav-drop" id="nav-prog-menu">
           <p class="nav-drop-eyebrow">Pilih Divisi</p>
-$drop          <a class="nav-drop-all" href="${root}program.html">Peta semua divisi <span aria-hidden="true">&rarr;</span></a>
+$drop          <a class="nav-drop-all" href="${root}program">Peta semua divisi <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
 HTML
 
   my @items = (
-    { key => 'tentang', href => "${root}tentang.html", label => 'Tentang' },
-    { key => 'dampak',  href => "${root}dampak.html",  label => 'Dampak' },
+    { key => 'tentang', href => "${root}tentang", label => 'Tentang' },
+    { key => 'dampak',  href => "${root}dampak",  label => 'Dampak' },
   );
   my ($tentang_nav, $dampak_nav) = ('', '');
   for my $it (@items) {
@@ -208,7 +211,7 @@ HTML
         <img class="brand-logo" src="${root}assets/myfundaction-logo-color.png" alt="MyFundAction" width="1200" height="276">
       </a>
       <span class="brand-divider" aria-hidden="true"></span>
-      <a class="brand-sub" href="${root}index.html" aria-label="Program Kerja — beranda">
+      <a class="brand-sub" href="$home" aria-label="Program Kerja — beranda">
         <b>Program Kerja</b>
         <small>5 Divisi Berkelanjutan</small>
       </a>
@@ -230,10 +233,10 @@ HTML
 
 sub footer_html {
   my (%a) = @_;
-  my $root = $a{root} // '';
+  my $root = $a{root} // '/';
   my $divs = '';
   for my $d (@divs) {
-    $divs .= qq{      <a href="${root}divisi/$d->{slug}.html">$d->{name}</a><br>\n};
+    $divs .= qq{      <a href="${root}divisi/$d->{slug}">$d->{name}</a><br>\n};
   }
   return <<"HTML";
 <footer class="site-foot">
@@ -252,12 +255,12 @@ $divs    </div>
 
     <div>
       <h4>Jelajahi</h4>
-      <a href="${root}tentang.html">Tentang</a><br>
-      <a href="${root}program.html">Peta Divisi</a><br>
-      <a href="${root}dampak.html">Dampak</a><br>
+      <a href="${root}tentang">Tentang</a><br>
+      <a href="${root}program">Peta Divisi</a><br>
+      <a href="${root}dampak">Dampak</a><br>
       <a href="$CAMPAIGN_URL" target="_blank" rel="noopener">Dukung Program</a><br>
-      <a href="${root}dukung-program.html">Untuk Mitra &amp; Donor</a><br>
-      <a href="${root}dashboard-myfundaction.html">Dashboard Dampak</a><br>
+      <a href="${root}dukung-program">Untuk Mitra &amp; Donor</a><br>
+      <a href="${root}dashboard-myfundaction">Dashboard Dampak</a><br>
       <button class="foot-print" type="button" data-print>Cetak Ringkasan</button>
     </div>
 
@@ -300,7 +303,7 @@ HTML
 
 sub sdg_html {
   my (%a) = @_;
-  my $root = $a{root} // '';
+  my $root = $a{root} // '/';
   my $label = $a{label} // 'Selaras dengan';
   my $numbers = $a{numbers};
   my $out = qq{<div class="sdg reveal" aria-label="Tujuan Pembangunan Berkelanjutan yang didukung">\n};
@@ -367,7 +370,7 @@ my %DIV_ICON = (
 sub pillar_fan_html {
   my (%opt) = @_;
   my $list      = $opt{items} || \@pillars;
-  my $all_href  = exists $opt{all_href}  ? $opt{all_href}  : 'program.html';
+  my $all_href  = exists $opt{all_href}  ? $opt{all_href}  : 'program';
   my $all_label = exists $opt{all_label} ? $opt{all_label} : 'Lihat semua pilar';
   my $total     = exists $opt{total}     ? $opt{total}     : scalar @$list;
   my $show_divs = exists $opt{show_divs} ? $opt{show_divs} : 1;
@@ -380,8 +383,8 @@ sub pillar_fan_html {
     my $ico = $DIV_ICON{$slug} || $ICONS[0];
     my $label = "Pilar $big: $p->{name} \x{2014} $p->{division}, $n program";
     $cards .= <<"HTML";
-      <a class="fan-card" href="program/$p->{slug}.html" data-fan-card data-num="$big" data-name="@{[ esc($p->{name}) ]}" data-div="@{[ esc($p->{division}) ]}" aria-label="@{[ esc($label) ]}">
-        <img class="fan-bg" src="@{[ esc($p->{image}) ]}" alt="" width="1536" height="1024" loading="lazy">
+      <a class="fan-card" href="/program/$p->{slug}" data-fan-card data-num="$big" data-name="@{[ esc($p->{name}) ]}" data-div="@{[ esc($p->{division}) ]}" aria-label="@{[ esc($label) ]}">
+        <img class="fan-bg" src="/@{[ esc($p->{image}) ]}" alt="" width="1536" height="1024" loading="lazy">
         <span class="fan-shade" aria-hidden="true"></span>
         <span class="fan-top">
           <span class="fan-num">$big</span>
@@ -403,7 +406,7 @@ HTML
   if ($show_divs) {
     for my $d (@divs) {
       my @dp = grep { $_->{division} eq $d->{name} } @pillars;
-      $divs .= qq{    <a href="divisi/$d->{slug}.html"><i>} . sprintf('%02d', $d->{num}) . qq{</i>} . esc($d->{name}) . qq{ <small>@{[ scalar @dp ]} pilar</small></a>\n};
+      $divs .= qq{    <a href="/divisi/$d->{slug}"><i>} . sprintf('%02d', $d->{num}) . qq{</i>} . esc($d->{name}) . qq{ <small>@{[ scalar @dp ]} pilar</small></a>\n};
     }
     $divs = qq{<nav class="fan-divs" aria-label="Buka halaman divisi">\n$divs</nav>\n};
   }
@@ -427,7 +430,7 @@ HTML
 
 sub facts_html {
   my (%a) = @_;
-  my $more = $a{more} ? qq{ <a class="facts-more" href="dampak.html">Lihat halaman Dampak <span aria-hidden="true">&rarr;</span></a>} : '';
+  my $more = $a{more} ? qq{ <a class="facts-more" href="/dampak">Lihat halaman Dampak <span aria-hidden="true">&rarr;</span></a>} : '';
   return <<"HTML";
 <section class="facts" aria-label="Data dampak MyFundAction Indonesia">
   <div class="wrap">
@@ -465,7 +468,7 @@ HTML
 
 # ---------- HOME ----------
 sub build_home {
-  my $root = '';
+  my $root = '/';
   my $meta = qq{\n}.qq{};
 
   my $strip = '';
@@ -473,7 +476,7 @@ sub build_home {
     my @dp = grep { $_->{division} eq $d->{name} } @pillars;
     my $np = 0;
     $np += scalar @{ $_->{programs} } for @dp;
-    $strip .= qq{        <a class="divstrip-card reveal" href="divisi/$d->{slug}.html">\n};
+    $strip .= qq{        <a class="divstrip-card reveal" href="/divisi/$d->{slug}">\n};
     $strip .= qq{          <span class="ds-num" aria-hidden="true">$d->{num}</span>\n};
     $strip .= qq{          <span class="ds-body"><b>} . esc($d->{name}) . qq{</b><small>@{[ scalar @dp ]} pilar &middot; $np program</small></span>\n};
     $strip .= qq{          <span class="ds-arrow" aria-hidden="true">&rarr;</span>\n};
@@ -486,14 +489,14 @@ sub build_home {
 
     <section class="home-hero" aria-labelledby="homeTitle">
       <div class="home-hero-media">
-        <img src="assets/home-hero.jpg" alt="Pendamping MyFundAction berbincang dengan warga di lahan pertanian desa" width="1536" height="1024">
+        <img src="/assets/home-hero.jpg" alt="Pendamping MyFundAction berbincang dengan warga di lahan pertanian desa" width="1536" height="1024">
       </div>
       <div class="wrap home-intro">
         <p class="eyebrow">Program Kerja &middot; MyFundAction Indonesia</p>
         <h1 id="homeTitle">Kebaikan yang <span>tumbuh dari akar.</span></h1>
         <p class="home-lead">Kami tidak menyalurkan bantuan yang habis &mdash; kami mendampingi warga membangun keterampilan, layanan dasar, dan penghidupan yang bertahan setelah program selesai: dari desa dan pemuda, sampai air bersih, pangan, sekolah, dan pemulihan Gaza.</p>
         <div class="home-actions">
-          <a class="btn btn-gold" href="program.html">Jelajahi Divisi</a>
+          <a class="btn btn-gold" href="/program">Jelajahi Divisi</a>
           @{[ donate_btn('btn btn-outline', 'Dukung Program') ]}
         </div>
       </div>
@@ -511,7 +514,7 @@ sub build_home {
         <div class="divstrip">
 $strip        </div>
         <div class="home-about-actions reveal">
-          <a class="btn btn-outline" href="tentang.html">Tentang program kerja</a>
+          <a class="btn btn-outline" href="/tentang">Tentang program kerja</a>
         </div>
       </div>
     </section>
@@ -520,7 +523,7 @@ $strip        </div>
   eyebrow => 'Mulai dari mana?',
   heading => 'Satu <span>keputusan</span> baik, menghasilkan <span>ekosistem</span> berkelanjutan.',
   text => 'Pilih satu pilar, satu program, atau satu peran. Kami akan menyusun rencana bersama &mdash; dengan anggaran, indikator, dan laporan yang jelas.',
-  buttons => qq{        @{[ donate_btn('btn btn-gold', 'Dukung Program') ]}\n        <a class="btn btn-outline" href="dashboard-myfundaction.html">Lihat Dashboard Dampak</a>}
+  buttons => qq{        @{[ donate_btn('btn btn-gold', 'Dukung Program') ]}\n        <a class="btn btn-outline" href="/dashboard-myfundaction">Lihat Dashboard Dampak</a>}
 ) ]}
   </div>
 </main>
@@ -578,7 +581,7 @@ HTML
 
 # ---------- TENTANG ----------
 sub build_tentang {
-  my $root = '';
+  my $root = '/';
   my @toc = (
     'Keluarga rentan hidup tanpa penghasilan tetap, air bersih, pangan cukup, dan layanan dasar — bergantung pada bantuan yang datang lalu pergi.',
     'Dana amanah, relawan, tim lapangan, mitra lokal, teknologi, dan jaringan pembeli yang disiapkan bersama warga.',
@@ -629,7 +632,7 @@ sub build_tentang {
         <div class="about-head reveal">
           <p class="eyebrow">Tentang Kami</p>
           <h2>Satu pertanyaan yang sangat praktis.</h2>
-          <a class="link-arrow about-link" href="program.html">Buka peta program <span aria-hidden="true">&rarr;</span></a>
+          <a class="link-arrow about-link" href="/program">Buka peta program <span aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="about-copy about-cols reveal">
           <p>Program Kerja adalah cara MyFundAction Indonesia menjawab satu pertanyaan praktis: bagaimana sebuah keluarga bisa hidup layak dan bertahan tanpa bergantung pada bantuan?</p>
@@ -687,7 +690,7 @@ $prin      </div>
   eyebrow => 'Mulai dari satu pilar',
   heading => 'Satu keputusan bisa memulai <span>satu ekosistem.</span>',
   text => 'Pilih divisi, pilar, atau program yang paling dekat dengan Anda. Kami akan menyusun rencana bersama — dengan anggaran, indikator, dan laporan yang jelas.',
-  buttons => qq{        @{[ donate_btn('btn btn-gold', 'Dukung Program') ]}\n        <a class="btn btn-outline" href="program.html">Jelajahi $TOTAL_DIVISIONS Divisi</a>}
+  buttons => qq{        @{[ donate_btn('btn btn-gold', 'Dukung Program') ]}\n        <a class="btn btn-outline" href="/program">Jelajahi $TOTAL_DIVISIONS Divisi</a>}
 ) ]}
 </main>
 HTML
@@ -698,7 +701,7 @@ HTML
     desc => "Tentang Program Kerja MyFundAction Indonesia: cara kami bekerja, theory of change, prinsip kerja, dan alur pendampingan menuju komunitas yang mandiri.",
     body_class => 'page-tentang'
   ) . header_html(root => $root, active => 'tentang') . "\n" . $body . "\n" . footer_html(root => $root);
-  write_file("$ROOT/tentang.html", $html);
+  write_file("$ROOT/tentang/index.html", $html);
 }
 
 # ---------- PROGRAM DIRECTORY ----------
@@ -717,7 +720,7 @@ sub division_fan_html {
     my $label = "Divisi $big: $d->{name} \x{2014} $np pilar, $nprog program";
     $cards .= <<"HTML";
       <button class="fan-card" type="button" data-fan-card data-div-slug="$d->{slug}" data-num="$big" data-name="@{[ esc($d->{name}) ]}" data-div="Divisi $big &middot; $np pilar &middot; $nprog program" aria-label="@{[ esc($label) ]}" aria-controls="detail-$d->{slug}" aria-expanded="false">
-        <img class="fan-bg" src="assets/$img->{file}" alt="" width="1536" height="1024" loading="lazy">
+        <img class="fan-bg" src="/assets/$img->{file}" alt="" width="1536" height="1024" loading="lazy">
         <span class="fan-shade" aria-hidden="true"></span>
         <span class="fan-top">
           <span class="fan-num">$big</span>
@@ -744,13 +747,13 @@ HTML
         <article class="dd-pillar">
           <div class="dd-ptop">
             <span class="dd-pnum" aria-hidden="true">@{[ sprintf('%02d', $p->{num}) ]}</span>
-            <h3><a href="program/$p->{slug}.html">@{[ name_html($p) ]}</a></h3>
+            <h3><a href="/program/$p->{slug}">@{[ name_html($p) ]}</a></h3>
           </div>
           <p class="dd-ptag">@{[ esc($p->{tagline}) ]}</p>
           <ul class="dd-progs" aria-label="Program dalam pilar @{[ esc($p->{name}) ]}">
             $progs
           </ul>
-          <a class="dd-plink" href="program/$p->{slug}.html">Buka Pilar <span aria-hidden="true">&rarr;</span></a>
+          <a class="dd-plink" href="/program/$p->{slug}">Buka Pilar <span aria-hidden="true">&rarr;</span></a>
         </article>
 HTML
     }
@@ -764,7 +767,7 @@ HTML
           <p class="dd-long">@{[ esc($d->{long}) ]}</p>
         </div>
         <div class="dd-actions">
-          <a class="btn btn-gold" href="divisi/$d->{slug}.html">Buka halaman divisi <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-gold" href="/divisi/$d->{slug}">Buka halaman divisi <span aria-hidden="true">&rarr;</span></a>
           <button class="btn btn-outline dd-close" type="button" data-divmap-close>Tutup</button>
         </div>
       </header>
@@ -802,7 +805,7 @@ HTML
 }
 
 sub build_program {
-  my $root = '';
+  my $root = '/';
   my $body = <<"HTML";
 <main id="main">
   <section class="page-hero" aria-labelledby="pageTitle">
@@ -817,7 +820,7 @@ sub build_program {
   eyebrow => 'Belum tahu mulai dari mana?',
   heading => 'Setiap divisi bisa menjadi pintu masuk.',
   text => 'Buka satu divisi untuk mengenal pilar-pilarnya, atau bicarakan pilihan Anda dengan tim kami.',
-  buttons => qq{        @{[ donate_btn('btn btn-gold', 'Dukung Program') ]}\n        <a class="btn btn-outline" href="tentang.html">Kenali Cara Kerja Kami</a>}
+  buttons => qq{        @{[ donate_btn('btn btn-gold', 'Dukung Program') ]}\n        <a class="btn btn-outline" href="/tentang">Kenali Cara Kerja Kami</a>}
 ) ]}
 </main>
 HTML
@@ -828,12 +831,12 @@ HTML
     desc => "Peta semua divisi Program Kerja MyFundAction Indonesia — Economic Empowerment, Environment, Food Security, Education, dan Islamic World — beserta pilar dan program di dalamnya.",
     body_class => 'page-program'
   ) . header_html(root => $root, active => 'program') . "\n" . $body . "\n" . footer_html(root => $root);
-  write_file("$ROOT/program.html", $html);
+  write_file("$ROOT/program/index.html", $html);
 }
 
 # ---------- DIVISION PAGES ----------
 sub build_divisions {
-  my $root = '../';
+  my $root = '/';
   my $total = scalar @divs;
   for my $d (@divs) {
     my @ps = grep { $_->{division} eq $d->{name} } @pillars;
@@ -854,8 +857,8 @@ sub build_divisions {
       $ci++;
       $cards .= <<"HTML";
         <article class="pcard reveal">
-          <a class="pcard-link" href="../program/$p->{slug}.html" aria-label="Buka pilar @{[ esc($p->{name}) ]} — $n program">
-            <img class="pcard-bg" src="../@{[ esc($p->{image}) ]}" alt="@{[ esc($p->{imageAlt}) ]}" width="1536" height="1024" loading="lazy">
+          <a class="pcard-link" href="/program/$p->{slug}" aria-label="Buka pilar @{[ esc($p->{name}) ]} — $n program">
+            <img class="pcard-bg" src="/@{[ esc($p->{image}) ]}" alt="@{[ esc($p->{imageAlt}) ]}" width="1536" height="1024" loading="lazy">
             <span class="pcard-shade" aria-hidden="true"></span>
             <div class="pcard-top">
               <span class="pcard-big" aria-hidden="true">$big</span>
@@ -883,7 +886,7 @@ HTML
             <p>Jadi relawan, mitra, atau pendukung salah satu pilar di @{[ esc($d->{name}) ]}. Setiap kontribusi dibimbing tim lapangan dan dilaporkan perkembangannya.</p>
             <div class="pcard-promo-actions">
               @{[ donate_btn('btn btn-gold', 'Dukung Divisi Ini') ]}
-              <a class="btn btn-outline" href="../program.html">Lihat Divisi Lain</a>
+              <a class="btn btn-outline" href="/program">Lihat Divisi Lain</a>
             </div>
           </div>
         </article>
@@ -894,7 +897,7 @@ HTML
     for my $od (@divs) {
       next if $od->{slug} eq $d->{slug};
       my @ops = grep { $_->{division} eq $od->{name} } @pillars;
-      $others .= qq{        <a class="rel-link" href="$od->{slug}.html"><span class="rel-num">$od->{num}</span><span class="rel-body"><b>} . esc($od->{name}) . qq{</b><small>} . scalar(@ops) . qq{ pilar</small></span><span aria-hidden="true">&rarr;</span></a>\n};
+      $others .= qq{        <a class="rel-link" href="/divisi/$od->{slug}"><span class="rel-num">$od->{num}</span><span class="rel-body"><b>} . esc($od->{name}) . qq{</b><small>} . scalar(@ops) . qq{ pilar</small></span><span aria-hidden="true">&rarr;</span></a>\n};
     }
 
     my $split = $d->{name};
@@ -942,8 +945,8 @@ HTML
   <section class="pillar-hero div-hero" aria-labelledby="divTitle">
     <div class="wrap">
       <nav class="crumb" aria-label="Breadcrumb">
-        <a href="../index.html">Beranda</a><span aria-hidden="true">/</span>
-        <a href="../program.html">Program</a><span aria-hidden="true">/</span>
+        <a href="/">Beranda</a><span aria-hidden="true">/</span>
+        <a href="/program">Program</a><span aria-hidden="true">/</span>
         <span aria-current="page">@{[ esc($d->{name}) ]}</span>
       </nav>
       <div class="pillar-hero-grid">
@@ -962,7 +965,7 @@ HTML
           </div>
         </div>
         <figure class="pillar-media">
-          <img src="../assets/$img->{file}" alt="@{[ esc($img->{alt}) ]}" width="1536" height="1024">
+          <img src="/assets/$img->{file}" alt="@{[ esc($img->{alt}) ]}" width="1536" height="1024">
         </figure>
       </div>
     </div>
@@ -986,7 +989,7 @@ $cards      </div>
       <h2 id="otherTitle">Jelajahi divisi lainnya.</h2>
       <div class="related-grid">
 $others      </div>
-      <a class="rel-link rel-all" href="../program.html"><span class="rel-name">Kembali ke Peta Divisi</span><span class="rel-num" aria-hidden="true">&rarr;</span></a>
+      <a class="rel-link rel-all" href="/program"><span class="rel-name">Kembali ke Peta Divisi</span><span class="rel-num" aria-hidden="true">&rarr;</span></a>
     </div>
   </section>
 
@@ -994,7 +997,7 @@ $others      </div>
   eyebrow => 'Ambil peran',
   heading => 'Setiap pilar bisa menjadi pintu masuk.',
   text => 'Pilih satu pilar di divisi ini untuk memahami isian programnya, atau bicarakan pilihan Anda dengan tim kami.',
-  buttons => qq{        @{[ donate_btn('btn btn-gold', 'Dukung Program') ]}\n        <a class="btn btn-outline" href="../program.html">Kembali ke Peta Divisi</a>}
+  buttons => qq{        @{[ donate_btn('btn btn-gold', 'Dukung Program') ]}\n        <a class="btn btn-outline" href="/program">Kembali ke Peta Divisi</a>}
 ) ]}
 </main>
 HTML
@@ -1005,13 +1008,13 @@ HTML
       desc => "Divisi $d->{name} Program Kerja MyFundAction Indonesia: " . join(', ', map { $_->{name} } @ps) . ".",
       body_class => 'page-divisi'
     ) . header_html(root => $root, active => 'program', active_div => $d->{slug}) . "\n" . $body . "\n" . footer_html(root => $root);
-    write_file("$DIV/$d->{slug}.html", $html);
+    write_file("$DIV/$d->{slug}/index.html", $html);
   }
 }
 
 # ---------- PILLAR PAGES ----------
 sub build_pillars {
-  my $root = '../';
+  my $root = '/';
   for my $p (@pillars) {
     my $div = $div_by_name{$p->{division}};
     my $nprog = scalar @{ $p->{programs} };
@@ -1027,7 +1030,7 @@ sub build_pillars {
     }
 
     # hero visual — every pillar gets a photo like Desa Berkarya
-    (my $heroImg = $p->{image}) =~ s{^assets/}{../assets/};
+    (my $heroImg = $p->{image}) =~ s{^assets/}{/assets/};
     my $heroCap = qq{\n          <figcaption>Dokumentasi Program @{[ esc($p->{name}) ]}</figcaption>};
     my $visual = qq{        <figure class="pillar-media reveal">\n          <img src="@{[ esc($heroImg) ]}" alt="@{[ esc($p->{imageAlt}) ]}" width="1536" height="1024">$heroCap\n        </figure>\n};
 
@@ -1062,9 +1065,9 @@ HTML
       my @ksib = grep { $_->{division} eq $p->{division} && $_->{slug} ne $p->{slug} } @pillars;
       my $krows = '';
       for my $s (@ksib) {
-        $krows .= qq{          <a href="$s->{slug}.html"><span class="ar-body"><b>} . esc($s->{name}) . qq{</b><small>} . esc($s->{tagline}) . qq{</small></span><span class="ar-go" aria-hidden="true">&rarr;</span></a>\n};
+        $krows .= qq{          <a href="/program/$s->{slug}"><span class="ar-body"><b>} . esc($s->{name}) . qq{</b><small>} . esc($s->{tagline}) . qq{</small></span><span class="ar-go" aria-hidden="true">&rarr;</span></a>\n};
       }
-      $krows .= qq{          <a href="../divisi/$div->{slug}.html#pilar"><span class="ar-body"><b>Divisi } . esc($div->{name}) . qq{</b><small>Semua pilar &amp; program divisi</small></span><span class="ar-go" aria-hidden="true">&rarr;</span></a>\n};
+      $krows .= qq{          <a href="/divisi/$div->{slug}#pilar"><span class="ar-body"><b>Divisi } . esc($div->{name}) . qq{</b><small>Semua pilar &amp; program divisi</small></span><span class="ar-go" aria-hidden="true">&rarr;</span></a>\n};
       $about = <<"HTML";
   <section class="section" id="tentang">
     <div class="wrap about-grid">
@@ -1228,7 +1231,7 @@ HTML
     my @sibs = grep { $_->{division} eq $p->{division} && $_->{slug} ne $p->{slug} } @pillars;
     my $rel = '';
     for my $s (@sibs) {
-      $rel .= qq{        <a class="rel-link" href="$s->{slug}.html"><span class="rel-name">} . esc($s->{name}) . qq{</span></a>\n};
+      $rel .= qq{        <a class="rel-link" href="/program/$s->{slug}"><span class="rel-name">} . esc($s->{name}) . qq{</span></a>\n};
     }
     if (!@sibs) {
       $rel = '';
@@ -1239,7 +1242,7 @@ HTML
       <p class="eyebrow">Pilar Lain</p>
       <h2>@{[ @sibs ? 'Pilar lain di divisi ' . esc($p->{division}) . '.' : 'Jelajahi pilar lain.' ]}</h2>
       <div class="related-links">
-$rel        <a class="rel-link rel-all" href="../divisi/$div->{slug}.html"><span class="rel-name">Semua pilar divisi @{[ esc($div->{name}) ]}</span><span class="rel-num" aria-hidden="true">&rarr;</span></a>
+$rel        <a class="rel-link rel-all" href="/divisi/$div->{slug}"><span class="rel-name">Semua pilar divisi @{[ esc($div->{name}) ]}</span><span class="rel-num" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </section>
@@ -1249,7 +1252,7 @@ HTML
     if ($p->{isEE}) {
       $cta_buttons = qq{        @{[ donate_btn('btn btn-gold', 'Dukung Program') ]}\n        <button class="btn btn-outline" type="button" data-print>Cetak Ringkasan Program</button>};
     } else {
-      $cta_buttons = qq{        @{[ donate_btn('btn btn-gold', 'Dukung Pilar Ini') ]}\n        <a class="btn btn-outline" href="../divisi/$div->{slug}.html">Lihat Divisi ${\ esc($div->{name}) }</a>};
+      $cta_buttons = qq{        @{[ donate_btn('btn btn-gold', 'Dukung Pilar Ini') ]}\n        <a class="btn btn-outline" href="/divisi/$div->{slug}">Lihat Divisi ${\ esc($div->{name}) }</a>};
     }
     my $cta = cta_html(
       eyebrow => esc($p->{cta}{eyebrow}),
@@ -1265,7 +1268,7 @@ HTML
       if ($q->{slug} eq $p->{slug}) {
         $pills .= qq{        <span class="goal-pill is-active" aria-current="page">} . esc($q->{name}) . qq{</span>\n};
       } else {
-        $pills .= qq{        <a class="goal-pill" href="$q->{slug}.html">} . esc($q->{name}) . qq{</a>\n};
+        $pills .= qq{        <a class="goal-pill" href="/program/$q->{slug}">} . esc($q->{name}) . qq{</a>\n};
       }
     }
     my $goal_nav = <<"HTML";
@@ -1282,9 +1285,9 @@ HTML
   <section class="goal-hero" aria-labelledby="pillarTitle">
     <div class="wrap">
       <nav class="crumb" aria-label="Jejak navigasi">
-        <a href="../index.html">Beranda</a><span aria-hidden="true">/</span>
-        <a href="../program.html">Program</a><span aria-hidden="true">/</span>
-        <a href="../divisi/$div->{slug}.html">@{[ esc($div->{name}) ]}</a><span aria-hidden="true">/</span>
+        <a href="/">Beranda</a><span aria-hidden="true">/</span>
+        <a href="/program">Program</a><span aria-hidden="true">/</span>
+        <a href="/divisi/$div->{slug}">@{[ esc($div->{name}) ]}</a><span aria-hidden="true">/</span>
         <span aria-current="page">@{[ esc($p->{name}) ]}</span>
       </nav>
       <div class="goal-hero-grid">
@@ -1334,13 +1337,13 @@ HTML
       desc => $desc,
       body_class => 'page-pillar'
     ) . header_html(root => $root, active => 'program', active_div => $div->{slug}) . "\n" . $body . "\n" . footer_html(root => $root);
-    write_file("$PROG/$p->{slug}.html", $html);
+    write_file("$PROG/$p->{slug}/index.html", $html);
   }
 }
 
 # ---------- DAMPAK ----------
 sub build_dampak {
-  my $root = '';
+  my $root = '/';
   my $impact = '';
   my @cards = (
     ['Pendapatan naik', 'Pendapatan rumah tangga dan pelaku usaha dibandingkan dengan baseline sebelum pendampingan.'],
@@ -1430,7 +1433,7 @@ $ms      </div>
           <p>Rekap sebaran kegiatan, penerima manfaat, dan relawan MyFundAction di Indonesia dan mancanegara &mdash; dengan filter program, tahun, dan negara.</p>
         </div>
         <div class="dash-actions">
-          <a class="btn btn-gold" href="dashboard-myfundaction.html">Buka Dashboard Dampak <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-gold" href="/dashboard-myfundaction">Buka Dashboard Dampak <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </div>
@@ -1440,7 +1443,7 @@ $ms      </div>
   eyebrow => 'Mulai dari satu pilar',
   heading => 'Dampak yang bertahan dimulai dari satu keputusan.',
   text => 'Pilih satu pilar, satu program, atau satu peran. Kami akan menyusun rencana bersama — dengan anggaran, indikator, dan laporan yang jelas.',
-  buttons => qq{        @{[ donate_btn('btn btn-gold', 'Dukung Program') ]}\n        <a class="btn btn-outline" href="program.html">Jelajahi $TOTAL_DIVISIONS Divisi</a>}
+  buttons => qq{        @{[ donate_btn('btn btn-gold', 'Dukung Program') ]}\n        <a class="btn btn-outline" href="/program">Jelajahi $TOTAL_DIVISIONS Divisi</a>}
 ) ]}
 </main>
 HTML
@@ -1451,12 +1454,12 @@ HTML
     desc => 'Dampak Program Kerja MyFundAction Indonesia: angka kegiatan, penerima manfaat, perubahan yang diukur, SDGs, dan dashboard dampak.',
     body_class => 'page-dampak'
   ) . header_html(root => $root, active => 'dampak') . "\n" . $body . "\n" . footer_html(root => $root);
-  write_file("$ROOT/dampak.html", $html);
+  write_file("$ROOT/dampak/index.html", $html);
 }
 
 # ---------- DUKUNG PROGRAM ----------
 sub build_dukung {
-  my $root = '';
+  my $root = '/';
   my @rows = (
     { name => 'Desa Berkarya', location => 'Wilayah agraris, pesisir & desa wisata', target => "\x{b1}295 penerima", range => 'Rp75–500 juta' },
     { name => 'Pemuda Bertumbuh', location => 'Pusat komunitas & kota kabupaten', target => '80 pemuda', range => 'Rp120–300 juta' },
@@ -1513,7 +1516,7 @@ $donors    </div>
         <p>Ringkasan sasaran dan rentang dukungan lima pilar Economic Empowerment untuk satu siklus pendampingan.</p>
       </div>
 $table      <p class="source">Rentang biaya bersifat ilustratif untuk perencanaan kemitraan, dihitung per program untuk satu siklus pendampingan. Angka final disesuaikan dengan hasil pemetaan lapangan.</p>
-      <p class="support-note reveal">Di luar lima pilar ekonomi, dukungan dapat diarahkan ke @{[ $TOTAL_PILLARS - 5 ]} pilar lain &mdash; kesehatan, air bersih, lingkungan, pangan, pendidikan, dan pemulihan komunitas Muslim. <a href="program.html">Lihat daftar lengkap $TOTAL_PILLARS pilar <span aria-hidden="true">&rarr;</span></a></p>
+      <p class="support-note reveal">Di luar lima pilar ekonomi, dukungan dapat diarahkan ke @{[ $TOTAL_PILLARS - 5 ]} pilar lain &mdash; kesehatan, air bersih, lingkungan, pangan, pendidikan, dan pemulihan komunitas Muslim. <a href="/program">Lihat daftar lengkap $TOTAL_PILLARS pilar <span aria-hidden="true">&rarr;</span></a></p>
     </div>
   </section>
 
@@ -1532,7 +1535,7 @@ $steps      </div>
   eyebrow => 'Mulai dari mana?',
   heading => 'Satu keputusan bisa memulai satu ekosistem.',
   text => 'Pilih satu pilar, satu program, atau satu peran. Kami akan menyusun rencana bersama — dengan anggaran, indikator, dan laporan yang jelas.',
-  buttons => qq{        @{[ donate_btn('btn btn-gold', 'Dukung Program') ]}\n        <a class="btn btn-outline" href="program.html">Jelajahi $TOTAL_DIVISIONS Divisi</a>}
+  buttons => qq{        @{[ donate_btn('btn btn-gold', 'Dukung Program') ]}\n        <a class="btn btn-outline" href="/program">Jelajahi $TOTAL_DIVISIONS Divisi</a>}
 ) ]}
 </main>
 HTML
@@ -1543,7 +1546,7 @@ HTML
     desc => 'Dukung Program Kerja MyFundAction Indonesia: adopsi satu siklus pilar, menjadi off-taker, atau mengirim pendamping. Lihat paket kemitraan dan cara mulai.',
     body_class => 'page-dukung'
   ) . header_html(root => $root, active => 'dukung') . "\n" . $body . "\n" . footer_html(root => $root);
-  write_file("$ROOT/dukung-program.html", $html);
+  write_file("$ROOT/dukung-program/index.html", $html);
 }
 
 build_home();
