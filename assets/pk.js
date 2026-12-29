@@ -113,24 +113,18 @@
   var liveValues = null;
   var liveRequested = false;
   var MONTHS_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-  var STAT_ALIASES = {
-    pilar: "pillars", pilar_program: "pillars", jumlah_pilar: "pillars", pillars: "pillars",
-    sub_program: "subprograms", sub_program_berjalan: "subprograms", jumlah_sub_program: "subprograms", subprograms: "subprograms",
-    bulan: "months", bulan_pendampingan: "months", months: "months",
-    serah_terima: "handover", penyerahan: "handover", penyerahan_ke_warga: "handover", diserahkan_ke_warga: "handover", handover: "handover",
-    program: "programs", program_berjalan: "programs", jumlah_program: "programs", programs: "programs",
-    penerima: "beneficiaries", penerima_manfaat: "beneficiaries", penerima_manfaat_tercatat: "beneficiaries", total_penerima_manfaat: "beneficiaries", beneficiaries: "beneficiaries",
-    relawan: "volunteers", relawan_aktif: "volunteers", volunteers: "volunteers",
-    divisi: "divisions", divisi_kemanusiaan: "divisions", divisions: "divisions",
-    kegiatan_ekonomi: "ecoPrograms", kegiatan_kategori_ekonomi: "ecoPrograms", jumlah_kegiatan_ekonomi: "ecoPrograms",
-    penerima_ekonomi: "ecoBeneficiaries", penerima_kegiatan_ekonomi: "ecoBeneficiaries", penerima_manfaat_ekonomi: "ecoBeneficiaries",
-    diperbarui: "updated", tanggal: "updated", tanggal_diperbarui: "updated", terakhir_diperbarui: "updated", updated: "updated",
-    sumber: "source", source: "source"
+  var LIVE_SHEET_FALLBACK = "1ZKSnYvyTHJoxGEMqOOwfSo9qP2fclMUs_q7cCOMSm-U";
+  var FALLBACK_PILARS = [
+    "Desa Berkarya", "Pemuda Bertumbuh", "UMKM Berkembang", "Rumah Karya Kriya", "Inklusi Mandiri",
+    "Health", "WASH", "Lingkungan", "Operasi Makan Gratis", "Box of Happiness", "Ekspedisi 100 Kubah",
+    "Lentera Indonesia", "Quran for Peace", "Water & Clean Water Access", "Education & Child Development",
+    "Gaza Recovery & Reconstruction", "Daily Needs & Food Assistance", "Medical & Disability Support",
+    "Winter & Emergency Shelter Support"
+  ];
+  var RAW_COLS = {
+    mfa: { pilar: 3, program: 4, prov: 11, negara: 12, kriteria: 18, ben: 21, rel: 22 },
+    pal: { pilar: 3, program: 4, prov: -1, negara: 8, kriteria: 12, ben: 15, rel: 16 }
   };
-
-  function normaliseKey(value) {
-    return String(value).trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
-  }
 
   function formatLiveDate(value) {
     var match = String(value).match(/^Date\((\d+),(\d+),(\d+)/);
@@ -138,171 +132,180 @@
     return parseInt(match[3], 10) + " " + MONTHS_ID[parseInt(match[2], 10)] + " " + match[1];
   }
 
-  function excelDate(serial) {
-    var date = new Date(Date.UTC(1899, 11, 30) + Math.round(serial) * 86400000);
-    return date.getUTCDate() + " " + MONTHS_ID[date.getUTCMonth()] + " " + date.getUTCFullYear();
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
   }
 
-  function cellNumber(cell) {
-    if (!cell || cell.v == null) return 0;
-    if (typeof cell.v === "number") return cell.v;
-    var parsed = parseInt(String(cell.v).replace(/[^\d]/g, ""), 10);
-    return isNaN(parsed) ? 0 : parsed;
+  function cTxt(c) {
+    if (!c) return "";
+    var v = c.f != null ? c.f : (c.v != null ? c.v : "");
+    return String(v).trim();
   }
 
-  function parseFlatStats(rows) {
-    var values = {};
-    rows.forEach(function (row) {
-      var cells = row.c || [];
-      var pair = [];
-      for (var i = 0; i < cells.length && pair.length < 2; i++) {
-        if (cells[i] && cells[i].v != null && String(cells[i].v).trim() !== "") pair.push(cells[i]);
-      }
-      if (pair.length < 2) return;
-      var key = STAT_ALIASES[normaliseKey(pair[0].v)];
-      if (!key) return;
-      if (key !== "source" && key !== "updated" && !String(pair[1].v).replace(/[^\d]/g, "")) return;
-      values[key] = pair[1].v;
-    });
-    return values;
+  function cNum(c) {
+    if (!c) return 0;
+    if (typeof c.v === "number") return c.v;
+    var raw = c.v != null ? c.v : (c.f != null ? c.f : "");
+    var digits = String(raw).replace(/[^\d-]/g, "");
+    return digits ? Math.abs(parseInt(digits, 10)) : 0;
   }
 
-  function parsePillarTable(rows) {
-    var result = {};
-    var start = -1;
-    rows.forEach(function (row, index) {
-      if (start >= 0) return;
-      (row.c || []).forEach(function (cell) {
-        if (start < 0 && cell && cell.v != null && normaliseKey(cell.v) === "rekap_per_pilar_program") start = index;
+  function normTxt(c) {
+    return cTxt(c).replace(/\s+/g, " ");
+  }
+
+  function serialToDate(n) {
+    return n >= 20000 && n <= 80000 ? new Date(Date.UTC(1899, 11, 30) + Math.round(n) * 864e5) : null;
+  }
+
+  function fmtAsOfDate(d) {
+    return pad2(d.getUTCDate()) + " " + MONTHS_ID[d.getUTCMonth()] + " " + d.getUTCFullYear();
+  }
+
+  function cellDate(cell) {
+    if (!cell) return null;
+    var raw = cell.f != null ? cell.f : cell.v;
+    var num = typeof raw === "number" ? raw : (/^\d{4,6}(\.\d+)?$/.test(String(raw == null ? "" : raw).trim()) ? parseFloat(raw) : NaN);
+    var d = serialToDate(num);
+    if (d) return d;
+    var m = String(raw == null ? "" : raw).match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+    return m ? new Date(Date.UTC(+m[3], +m[2] - 1, +m[1])) : null;
+  }
+
+  function parseLiveYMD(cell) {
+    if (!cell) return null;
+    var raw = cell.v != null ? cell.v : cell.f;
+    var m = typeof raw === "string" ? raw.match(/^Date\((\d+),(\d+),(\d+)/) : null;
+    if (m) return [+m[1], +m[2] + 1, +m[3]];
+    m = typeof raw === "string" ? raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/) : null;
+    if (m) return [+m[3], +m[2], +m[1]];
+    var str = String(raw == null ? "" : raw).trim();
+    var num = typeof raw === "number" ? raw : (/^\d{4,6}(\.\d+)?$/.test(str) ? parseFloat(raw) : NaN);
+    var d = serialToDate(num);
+    return d ? [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()] : null;
+  }
+
+  function buildLiveRows(table, cfg) {
+    var out = [];
+    var grid = (table && table.rows) || [];
+    for (var i = 0; i < grid.length; i++) {
+      var c = (grid[i] && grid[i].c) || [];
+      var pilarRaw = normTxt(c[cfg.pilar]);
+      if (!pilarRaw || /^pilar\b/i.test(pilarRaw)) continue;
+      var ymd = parseLiveYMD(c[0]);
+      if (!ymd || ymd[0] < 2000 || ymd[0] > 2100) continue;
+      var negara = normTxt(c[cfg.negara]) || "Indonesia";
+      out.push({
+        y: ymd[0], m: ymd[1], d: ymd[2],
+        pilar: pilarRaw,
+        program: normTxt(c[cfg.program]) || "Lainnya",
+        prov: cfg.prov >= 0 && negara === "Indonesia" ? normTxt(c[cfg.prov]) : "",
+        negara: negara,
+        kriteria: normTxt(c[cfg.kriteria]) || "Lainnya / belum terisi",
+        ben: cNum(c[cfg.ben]),
+        rel: cNum(c[cfg.rel]),
+        w: 1
       });
-    });
-    if (start < 0) return result;
-
-    var header = -1;
-    var pilarCol = 0;
-    for (var i = start + 1; i < rows.length && header < 0; i++) {
-      var cells = rows[i].c || [];
-      for (var j = 0; j < cells.length; j++) {
-        if (cells[j] && cells[j].v != null && normaliseKey(cells[j].v) === "pilar_program") {
-          header = i;
-          pilarCol = j;
-          break;
-        }
-      }
     }
-    if (header < 0) return result;
-
-    var totals = { programs: 0, beneficiaries: 0, volunteers: 0 };
-    for (var r = header + 1; r < rows.length; r++) {
-      var rowCells = rows[r].c || [];
-      var nameCell = rowCells[pilarCol];
-      var name = nameCell && nameCell.v != null ? String(nameCell.v) : "";
-      var key = normaliseKey(name);
-      if (!key) continue;
-      if (key === "total") break;
-      var programCount = cellNumber(rowCells[pilarCol + 1]);
-      totals.programs += programCount;
-      totals.beneficiaries += cellNumber(rowCells[pilarCol + 2]);
-      totals.volunteers += cellNumber(rowCells[pilarCol + 3]);
-      if (key.indexOf("economic") === 0 || key.indexOf("ekonomi") === 0) {
-        result.ecoPrograms = programCount;
-        result.ecoBeneficiaries = cellNumber(rowCells[pilarCol + 2]);
-      }
-    }
-    if (totals.programs) result.programs = totals.programs;
-    if (totals.beneficiaries) result.beneficiaries = totals.beneficiaries;
-    if (totals.volunteers) result.volunteers = totals.volunteers;
-    return result;
+    return out;
   }
 
-  function labelIndex(labels, names, except) {
-    for (var i = 0; i < labels.length; i++) {
-      var key = normaliseKey(labels[i]);
-      if (!key) continue;
-      if (except && key.indexOf(except) !== -1) continue;
-      if (names.indexOf(key) !== -1) return i;
-    }
-    return -1;
-  }
-
-  function parseLogDate(cell) {
-    if (!cell || cell.v == null) return null;
-    var value = String(cell.v);
-    var gviz = value.match(/^Date\((\d+),(\d+),(\d+)/);
-    if (gviz) {
-      var gvizYear = +gviz[1];
-      if (gvizYear < 2000 || gvizYear > 2100) return null;
-      return new Date(Date.UTC(gvizYear, +gviz[2], +gviz[3]));
-    }
-    var parts = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-    if (!parts) return null;
-    var year = +parts[3];
-    if (year < 2000 || year > 2100) return null;
-    return new Date(Date.UTC(year, +parts[2] - 1, +parts[1]));
-  }
-
-  // Layout "log aktivitas": satu baris per kegiatan, total dihitung di klien.
-  function parseActivityLog(rows, cols) {
-    if (!rows || !rows.length) return null;
-    var labels = [];
-    (cols || []).forEach(function (col) { labels.push(col && col.label != null ? String(col.label) : ""); });
-    var pilarCol = labelIndex(labels, ["pilar_program"]);
-    var nameCol = labelIndex(labels, ["nama_program"]);
-    var benCol = labelIndex(labels, ["beneficiaries_per_jiwa", "beneficiaries", "penerima_manfaat"], "keterangan");
-    var relCol = labelIndex(labels, ["relawan", "volunteers"]);
-    var dateCol = labelIndex(labels, ["tanggal", "tanggal_kegiatan"]);
-    if (pilarCol < 0 || nameCol < 0 || benCol < 0) return null;
-
-    var values = { programs: 0, beneficiaries: 0, volunteers: 0, ecoPrograms: 0, ecoBeneficiaries: 0 };
-    var latest = null;
-    rows.forEach(function (row) {
-      var cells = row.c || [];
-      var nameCell = cells[nameCol];
-      if (!nameCell || nameCell.v == null) return;
-      var name = normaliseKey(nameCell.v);
-      if (!name || name === "nama_program") return;
-      values.programs += 1;
-      var ben = cellNumber(cells[benCol]);
-      values.beneficiaries += ben;
-      if (relCol >= 0) values.volunteers += cellNumber(cells[relCol]);
-      var pilarCell = cells[pilarCol];
-      if (pilarCell && pilarCell.v != null) {
-        var pilar = normaliseKey(pilarCell.v);
-        if (pilar.indexOf("economic") === 0 || pilar.indexOf("ekonomi") === 0) {
-          values.ecoPrograms += 1;
-          values.ecoBeneficiaries += ben;
-        }
-      }
-      if (dateCol >= 0) {
-        var date = parseLogDate(cells[dateCol]);
-        if (date && (!latest || date > latest)) latest = date;
-      }
-    });
-    if (values.programs < 5) return null;
-    if (latest) values.updated = latest.getUTCDate() + " " + MONTHS_ID[latest.getUTCMonth()] + " " + latest.getUTCFullYear();
-    return values;
-  }
-
-  function parseSheetDate(rows) {
-    var serial = null;
-    var rawDate = "";
-    rows.forEach(function (row) {
-      var cells = row.c || [];
-      for (var i = 0; i < cells.length; i++) {
-        var cell = cells[i];
-        if (!cell || cell.v == null || normaliseKey(cell.v) !== "tanggal_data_otomatis") continue;
-        for (var j = i + 1; j < cells.length; j++) {
-          if (cells[j] && cells[j].v != null && String(cells[j].v).trim() !== "") {
-            var numeric = Number(cells[j].v);
-            if (typeof cells[j].v === "number" || (!isNaN(numeric) && numeric > 20000 && numeric < 80000)) serial = numeric;
-            else rawDate = String(cells[j].v);
-            break;
+  function parseLiveMeta(table) {
+    var grid = (table && table.rows) || [];
+    var meta = {}, autoAsOf = "", manualAsOf = "";
+    for (var r = 0; r < grid.length; r++) {
+      var row = (grid[r] && grid[r].c) || [];
+      for (var c = 0; c < row.length; c++) {
+        var label = cTxt(row[c]);
+        if (!label) continue;
+        if (/^(data terbaru|tanggal data otomatis)$/i.test(label)) {
+          var d = cellDate(row[c + 1]);
+          if (d) {
+            if (/otomatis/i.test(label)) autoAsOf = fmtAsOfDate(d);
+            else if (!manualAsOf) manualAsOf = fmtAsOfDate(d);
           }
         }
-        return;
+        if (!meta.tahun && /^(tahun laporan|tahun data terbaru)$/i.test(label)) {
+          var t = cNum(row[c + 1]);
+          if (t >= 2000 && t <= 2100) meta.tahun = String(t);
+        }
       }
+    }
+    meta.asOf = autoAsOf || manualAsOf;
+    return meta;
+  }
+
+  function parseLivePillars(table) {
+    if (!table) return null;
+    var grid = (table.rows || []).map(function (r) { return r.c || []; });
+    var at = null;
+    for (var r = 0; r < grid.length && !at; r++) {
+      var row = grid[r] || [];
+      for (var c = 0; c + 2 < row.length; c++) {
+        if (cTxt(row[c]) === "DIVISI" && cTxt(row[c + 1]) === "PILAR" && cTxt(row[c + 2]) === "PROGRAM") { at = [r, c]; break; }
+      }
+    }
+    if (!at) return null;
+    var r0 = at[0], c0 = at[1], out = [], blanks = 0;
+    for (var i = r0 + 1; i < grid.length; i++) {
+      var grow = grid[i] || [];
+      if (cTxt(grow[c0]) === "DIVISI" && cTxt(grow[c0 + 1]) === "PILAR") break;
+      var pilar = cTxt(grow[c0 + 1]).replace(/\s*\([^)]*\)\s*$/, "");
+      var program = cTxt(grow[c0 + 2]);
+      if (!pilar && !program) {
+        if (out.length && ++blanks > 2) break;
+        continue;
+      }
+      blanks = 0;
+      if (pilar && out.indexOf(pilar) < 0) out.push(pilar);
+    }
+    return out.length ? out : null;
+  }
+
+  function latestRowAsOf(rows, year) {
+    var best = null;
+    rows.forEach(function (r) {
+      if (year && r.y !== year) return;
+      if (!best || r.y > best.y || (r.y === best.y && (r.m > best.m || (r.m === best.m && r.d > best.d)))) best = r;
     });
-    return serial !== null ? excelDate(serial) : rawDate;
+    return best ? pad2(best.d) + " " + MONTHS_ID[best.m - 1] + " " + best.y : "";
+  }
+
+  function computeLiveValues(rows, pilarList, meta) {
+    var pList = (pilarList && pilarList.length) ? pilarList : FALLBACK_PILARS;
+    var years = [];
+    rows.forEach(function (r) { if (years.indexOf(r.y) < 0) years.push(r.y); });
+    years.sort(function (a, b) { return b - a; });
+    var metaYear = meta && meta.tahun ? parseInt(meta.tahun, 10) : 0;
+    var year = metaYear && years.indexOf(metaYear) >= 0 ? metaYear : years[0];
+    var T = { keg: 0, global: 0, nasional: 0, relawan: 0, pilar: 0, provinsi: 0, negara: 0 };
+    var provSet = {}, ctrySet = {}, pm = {};
+    pList.forEach(function (n) { pm[n] = { keg: 0 }; });
+    rows.forEach(function (r) {
+      if (r.y !== year) return;
+      T.keg += r.w; T.global += r.ben; T.relawan += r.rel;
+      if (r.negara === "Indonesia") T.nasional += r.ben;
+      if (r.prov) provSet[r.prov] = true;
+      if (r.negara) ctrySet[r.negara] = true;
+      var pk = null;
+      for (var i = 0; i < pList.length; i++) {
+        if (r.pilar && r.pilar.indexOf(pList[i]) === 0) { pk = pList[i]; break; }
+      }
+      if (pk) pm[pk].keg += r.w;
+    });
+    T.pilar = pList.filter(function (n) { return pm[n] && pm[n].keg > 0; }).length;
+    T.provinsi = Object.keys(provSet).length;
+    T.negara = Object.keys(ctrySet).length;
+    return {
+      programs: T.keg,
+      beneficiaries: T.global,
+      nasional: T.nasional,
+      volunteers: T.relawan,
+      pillars: T.pilar,
+      provinces: T.provinsi,
+      countries: T.negara,
+      updated: latestRowAsOf(rows, year) || (meta && meta.asOf) || latestRowAsOf(rows)
+    };
   }
 
   function applyLiveStats() {
@@ -321,70 +324,92 @@
         return;
       }
       el.setAttribute("data-count", String(number));
-      el.textContent = formatNumber(number);
+      animateCounter(el);
     });
     var source = document.querySelector("[data-live-source]");
-    if (source) source.textContent = liveValues.source ? String(liveValues.source) : "spreadsheet program — otomatis";
+    if (source) source.textContent = "spreadsheet program — otomatis";
     var dot = document.getElementById("liveDot");
     if (dot) dot.hidden = false;
   }
 
-  function sheetEndpoint() {
+  function liveSheetId() {
     var raw = (LIVE_STATS.sheetUrl || "").trim();
-    if (!raw) return "";
     var idMatch = raw.match(/\/spreadsheets\/d\/([A-Za-z0-9_-]+)/);
-    var id = idMatch ? idMatch[1] : raw;
-    var gidMatch = raw.match(/[?&#]gid=(\d+)/);
-    var url = "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(id) + "/gviz/tq?tqx=responseHandler:__eeStats";
-    if (gidMatch) url += "&gid=" + gidMatch[1];
-    return url;
+    return idMatch ? idMatch[1] : LIVE_SHEET_FALLBACK;
   }
 
   function loadLiveStats() {
     if (liveRequested) return;
     if (!document.querySelector("[data-live]")) return;
-    var url = sheetEndpoint();
-    if (!url) return;
+    var sheetId = liveSheetId();
+    if (!sheetId) return;
     liveRequested = true;
-    var script = document.createElement("script");
-    var timer = setTimeout(cleanup, 10000);
+    var pending = 4, finished = false, timer = null;
+    var meta = null, dataList = null, mfa = null, pal = null;
+    var scripts = [];
+    var names = ["__eeDash", "__eeData", "__eeMfa", "__eePal"];
+
     function cleanup() {
       clearTimeout(timer);
-      if (script.parentNode) script.parentNode.removeChild(script);
-      try { delete window.__eeStats; } catch (error) { window.__eeStats = undefined; }
+      scripts.forEach(function (s) { if (s.parentNode) s.parentNode.removeChild(s); });
+      names.forEach(function (name) {
+        try { delete window[name]; } catch (error) { window[name] = undefined; }
+      });
     }
-    window.__eeStats = function (payload) {
-      var table = payload && payload.table;
-      var rows = table && table.rows;
-      if (!rows) { cleanup(); return; }
-      var values = parseActivityLog(rows, table.cols);
-      if (!values) {
-        values = parseFlatStats(rows);
-        var pillarStats = parsePillarTable(rows);
-        Object.keys(pillarStats).forEach(function (key) { values[key] = pillarStats[key]; });
-        if (pillarStats.programs) values.source = "tab Dashboard spreadsheet";
-        var sheetDate = parseSheetDate(rows);
-        if (sheetDate) values.updated = sheetDate;
-      }
+
+    function finish() {
+      if (finished) return;
+      finished = true;
       cleanup();
-      if (!Object.keys(values).length) return;
-      liveValues = values;
+      if (!mfa || !pal) return;
+      var rows;
+      try {
+        rows = buildLiveRows(mfa, RAW_COLS.mfa).concat(buildLiveRows(pal, RAW_COLS.pal));
+      } catch (error) { return; }
+      if (!rows.length) return;
+      liveValues = computeLiveValues(rows, dataList, meta);
       applyLiveStats();
-    };
-    script.src = url;
-    script.async = true;
-    script.onerror = cleanup;
-    document.head.appendChild(script);
+    }
+
+    function load(url, name, take) {
+      var script = document.createElement("script");
+      scripts.push(script);
+      window[name] = function (payload) {
+        if (finished) return;
+        try { delete window[name]; } catch (error) { window[name] = undefined; }
+        try { take(payload && payload.table); } catch (error) {}
+        if (--pending <= 0) finish();
+      };
+      script.onerror = function () {
+        if (finished) return;
+        try { delete window[name]; } catch (error) { window[name] = undefined; }
+        if (--pending <= 0) finish();
+      };
+      script.src = url;
+      script.async = true;
+      document.head.appendChild(script);
+    }
+
+    var base = "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(sheetId) + "/gviz/tq?tqx=responseHandler:";
+    var tail = "&headers=0&_=" + Date.now();
+    load(base + "__eeDash&gid=1551799637" + tail, "__eeDash", function (t) { meta = t ? parseLiveMeta(t) : null; });
+    load(base + "__eeData&gid=477338851" + tail, "__eeData", function (t) { dataList = t ? parseLivePillars(t) : null; });
+    load(base + "__eeMfa&sheet=" + encodeURIComponent("MFA - Indonesia") + tail, "__eeMfa", function (t) { mfa = t || null; });
+    load(base + "__eePal&sheet=" + encodeURIComponent("Islamic World") + tail, "__eePal", function (t) { pal = t || null; });
+    timer = setTimeout(finish, 12000);
   }
 
   function animateCounter(el) {
     var end = parseInt(el.getAttribute("data-count"), 10);
     if (isNaN(end)) return;
+    var run = (el._counterRun || 0) + 1;
+    el._counterRun = run;
     if (reduce) { el.textContent = formatNumber(end); return; }
     var start = null;
     var duration = 1100;
     el.textContent = "0";
     function tick(now) {
+      if (el._counterRun !== run) return;
       if (start === null) start = now;
       var progress = Math.min(1, Math.max(0, (now - start) / duration));
       var eased = 1 - Math.pow(1 - progress, 3);

@@ -38,7 +38,7 @@ my %div_by_slug = map { $_->{slug} => $_ } @divs;
 
 # ---------- divisi hero photos ----------
 my %div_image = (
-  'economic-empowerment' => { file => 'desa-berkarya-hero.jpg',        alt => 'Warga desa dan pendamping MyFundAction di kebun komunitas' },
+  'economic-empowerment' => { file => 'desa-berkarya-hero.jpg',        alt => 'Warga desa dan pendamping MyFundAction meninjau potensi desa' },
   'environment'          => { file => 'wash-hero.jpg',                 alt => 'Warga mengisi air bersih dari sumur bor komunitas' },
   'food-security'        => { file => 'operasi-makan-gratis-hero.jpg', alt => 'Relawan menyiapkan porsi makan bergizi di dapur komunitas' },
   'education'            => { file => 'lentera-indonesia-hero.jpg',    alt => 'Siswa membuka buku baru di ruang kelas yang baru direnovasi' },
@@ -242,7 +242,8 @@ sub footer_html {
       <a class="foot-brand" href="https://myfundaction.or.id/" target="_blank" rel="noopener" aria-label="MyFundAction — situs utama">
         <img class="foot-logo" src="${root}assets/myfundaction-logo-white.png" alt="MyFundAction" width="1054" height="251">
       </a>
-      <p>Program Kerja MyFundAction Indonesia. $TOTAL_DIVISIONS divisi, $TOTAL_PILLARS pilar, $TOTAL_PROGRAMS program — satu tujuan: warga berdaya dan layanan yang bertahan setelah pendampingan berakhir.</p>
+      <p>Program Kerja MyFundAction Indonesia — mendampingi warga menuju berdaya, merawat layanan agar bertahan, dan memastikan perubahan tetap berjalan setelah pendampingan berakhir.</p>
+      <p class="foot-addr">Midpoint Place 20th Floor, Jl. H. Fachrudin No.26, RT.9/RW.5, Kp. Bali, Kec. Tanah Abang, Kota Jakarta Pusat, 10250, DKI Jakarta, Indonesia</p>
     </div>
 
     <div>
@@ -437,26 +438,26 @@ sub facts_html {
     <div class="facts-grid">
       <div class="fact reveal">
         <span class="fact-label">Kegiatan implementasi</span>
-        <strong data-count="142" data-live="programs">142</strong>
+        <strong data-count="173" data-live="programs">173</strong>
         <span class="fact-sub">di seluruh divisi MyFundAction</span>
       </div>
       <div class="fact reveal">
-        <span class="fact-label">Penerima manfaat</span>
-        <strong data-count="50667" data-live="beneficiaries">50.667</strong>
-        <span class="fact-sub">tercatat di dashboard program</span>
+        <span class="fact-label">Penerima manfaat global</span>
+        <strong data-count="139442" data-live="beneficiaries">139.442</strong>
+        <span class="fact-sub">di Indonesia dan wilayah program lainnya</span>
       </div>
       <div class="fact reveal">
-        <span class="fact-label">Relawan aktif</span>
-        <strong data-count="911" data-live="volunteers">911</strong>
+        <span class="fact-label">Relawan terlibat</span>
+        <strong data-count="1002" data-live="volunteers">1.002</strong>
         <span class="fact-sub">bekerja di lapangan</span>
       </div>
       <div class="fact reveal">
-        <span class="fact-label">Divisi kemanusiaan</span>
-        <strong data-count="6" data-live="divisions">6</strong>
-        <span class="fact-sub">dalam satu rencana desa</span>
+        <span class="fact-label">Pilar program aktif</span>
+        <strong data-count="14" data-live="pillars">14</strong>
+        <span class="fact-sub">aktif di seluruh divisi MyFundAction</span>
       </div>
     </div>
-    <p class="stats-note"><span class="live-dot" id="liveDot" hidden aria-hidden="true"></span>Angka seluruh program MyFundAction Indonesia per <span data-live="updated">19 Desember 2026</span>.$more</p>
+    <p class="stats-note"><span class="live-dot" id="liveDot" hidden aria-hidden="true"></span>Angka seluruh program MyFundAction Indonesia per <span data-live="updated">27 Desember 2026</span>.$more</p>
   </div>
 </section>
 HTML
@@ -485,7 +486,7 @@ sub build_home {
 
     <section class="home-hero" aria-labelledby="homeTitle">
       <div class="home-hero-media">
-        <img src="assets/desa-berkarya-hero.jpg" alt="Warga desa dan pendamping MyFundAction di kebun komunitas" width="1536" height="1024">
+        <img src="assets/home-hero.jpg" alt="Pendamping MyFundAction berbincang dengan warga di lahan pertanian desa" width="1536" height="1024">
       </div>
       <div class="wrap home-intro">
         <p class="eyebrow">Program Kerja &middot; MyFundAction Indonesia</p>
@@ -1027,7 +1028,7 @@ sub build_pillars {
 
     # hero visual — every pillar gets a photo like Desa Berkarya
     (my $heroImg = $p->{image}) =~ s{^assets/}{../assets/};
-    my $heroCap = $p->{imageCaption} ? qq{\n          <figcaption>@{[ esc($p->{imageCaption}) ]}</figcaption>} : '';
+    my $heroCap = qq{\n          <figcaption>Dokumentasi Program @{[ esc($p->{name}) ]}</figcaption>};
     my $visual = qq{        <figure class="pillar-media reveal">\n          <img src="@{[ esc($heroImg) ]}" alt="@{[ esc($p->{imageAlt}) ]}" width="1536" height="1024">$heroCap\n        </figure>\n};
 
     # about section
@@ -1061,9 +1062,9 @@ HTML
       my @ksib = grep { $_->{division} eq $p->{division} && $_->{slug} ne $p->{slug} } @pillars;
       my $krows = '';
       for my $s (@ksib) {
-        $krows .= qq{          <a href="$s->{slug}.html"><span class="ar-num" aria-hidden="true">} . sprintf('%02d', $s->{num}) . qq{</span><span class="ar-body"><b>} . esc($s->{name}) . qq{</b><small>} . esc($s->{tagline}) . qq{</small></span><span class="ar-go" aria-hidden="true">&rarr;</span></a>\n};
+        $krows .= qq{          <a href="$s->{slug}.html"><span class="ar-body"><b>} . esc($s->{name}) . qq{</b><small>} . esc($s->{tagline}) . qq{</small></span><span class="ar-go" aria-hidden="true">&rarr;</span></a>\n};
       }
-      $krows .= qq{          <a href="../divisi/$div->{slug}.html#pilar"><span class="ar-num" aria-hidden="true">$div->{num}</span><span class="ar-body"><b>Divisi } . esc($div->{name}) . qq{</b><small>Semua pilar &amp; program divisi</small></span><span class="ar-go" aria-hidden="true">&rarr;</span></a>\n};
+      $krows .= qq{          <a href="../divisi/$div->{slug}.html#pilar"><span class="ar-body"><b>Divisi } . esc($div->{name}) . qq{</b><small>Semua pilar &amp; program divisi</small></span><span class="ar-go" aria-hidden="true">&rarr;</span></a>\n};
       $about = <<"HTML";
   <section class="section" id="tentang">
     <div class="wrap about-grid">
@@ -1107,7 +1108,7 @@ HTML
         <h3>@{[ esc($pr->{name}) ]}</h3>
         <p class="sp-desc">@{[ esc($pr->{desc}) ]}</p>$focus
         <div class="sp-foot">
-          <span class="sp-meta">@{[ esc($div->{name}) ]} &middot; Pilar $p->{num} &middot; Program $pidx dari $nprog</span>
+          <span class="sp-meta">@{[ esc($div->{name}) ]} &middot; Program $pidx dari $nprog</span>
           <a class="sp-link" href="#ajak">Dukung program ini <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
@@ -1227,7 +1228,7 @@ HTML
     my @sibs = grep { $_->{division} eq $p->{division} && $_->{slug} ne $p->{slug} } @pillars;
     my $rel = '';
     for my $s (@sibs) {
-      $rel .= qq{        <a class="rel-link" href="$s->{slug}.html"><span class="rel-num">$s->{num}</span><span class="rel-name">} . esc($s->{name}) . qq{</span></a>\n};
+      $rel .= qq{        <a class="rel-link" href="$s->{slug}.html"><span class="rel-name">} . esc($s->{name}) . qq{</span></a>\n};
     }
     if (!@sibs) {
       $rel = '';
@@ -1261,11 +1262,10 @@ HTML
     my @dp = grep { $_->{division} eq $p->{division} } @pillars;
     my $pills = '';
     for my $q (@dp) {
-      my $qbig = sprintf('%02d', $q->{num});
       if ($q->{slug} eq $p->{slug}) {
-        $pills .= qq{        <span class="goal-pill is-active" aria-current="page"><i>$qbig</i>} . esc($q->{name}) . qq{</span>\n};
+        $pills .= qq{        <span class="goal-pill is-active" aria-current="page">} . esc($q->{name}) . qq{</span>\n};
       } else {
-        $pills .= qq{        <a class="goal-pill" href="$q->{slug}.html"><i>$qbig</i>} . esc($q->{name}) . qq{</a>\n};
+        $pills .= qq{        <a class="goal-pill" href="$q->{slug}.html">} . esc($q->{name}) . qq{</a>\n};
       }
     }
     my $goal_nav = <<"HTML";
@@ -1289,9 +1289,8 @@ HTML
       </nav>
       <div class="goal-hero-grid">
         <div class="goal-copy">
-          <p class="goal-eyebrow">@{[ esc($div->{name}) ]} &middot; Pilar $p->{num} dari $TOTAL_PILLARS</p>
+          <p class="goal-eyebrow">@{[ esc($div->{name}) ]}</p>
           <div class="goal-title-row">
-            <span class="goal-num" aria-hidden="true">@{[ sprintf('%02d', $p->{num}) ]}</span>
             <h1 id="pillarTitle" tabindex="-1">@{[ name_html($p) ]}</h1>
           </div>
           <p class="pillar-tagline">@{[ esc($p->{tagline}) ]}</p>

@@ -117,7 +117,20 @@ h1,h2{font-family:"Poppins",sans-serif}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:0}
 .country-note{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted);line-height:1.6}
 .country-note b{color:var(--heading);font-weight:600}
-.trend-card{margin-top:16px}
+.trend-card,.chart-card{margin-top:16px}
+/* ============ horizontal bar chart (provinsi) ============ */
+.hchart{display:block;width:100%;height:auto;overflow:visible}
+.hchart .hrow{cursor:pointer}
+.hchart .htrack{fill:var(--track)}
+.hchart .hbar{fill:var(--gold);transition:opacity .2s}
+.hchart .hrow:hover .hbar{opacity:.82}
+.hchart .hrow.off .hbar{opacity:.25}
+.hchart .hrow.off .hlabel,.hchart .hrow.off .hval{opacity:.45}
+.hchart .hlabel{font-size:12px;font-weight:600;fill:var(--ink)}
+.hchart .hrow.sel .hlabel{font-weight:700;fill:var(--heading)}
+.hchart .hval{font-size:12px;font-weight:700;fill:var(--heading);font-variant-numeric:tabular-nums}
+.hchart .hval em{font-style:normal;font-weight:500;fill:var(--muted);font-size:10.5px}
+.hchart .hit{fill:transparent}
 .report{position:relative;overflow:hidden;margin:26px 0 8px;padding:34px 40px;border-radius:24px;background:var(--heading);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
 .report::after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;background:rgba(245,197,24,.16);pointer-events:none}
 .report > *{position:relative;z-index:1}
@@ -398,7 +411,7 @@ select:focus-visible{outline:none;border-color:var(--gold-deep);box-shadow:0 0 0
     <p class="lede">Rekap sebaran kegiatan, penerima manfaat, dan relawan MyFundAction di Indonesia dan mancanegara</p>
   </section>
 
-  <p class="rekap-note"><span class="dot" aria-hidden="true"></span><span>Rekap Data Implementasi Program MyFundAction Indonesia per <b data-asof>18 Desember 2026</b></span></p>
+  <p class="rekap-note"><span class="dot" aria-hidden="true"></span><span>Rekap Data Implementasi Program MyFundAction Indonesia per <b data-asof>27 Desember 2026</b></span></p>
 
   <section class="filters" id="filters" aria-label="Filter data">
     <div class="field">
@@ -522,7 +535,7 @@ select:focus-visible{outline:none;border-color:var(--gold-deep);box-shadow:0 0 0
     <div>
       <span class="eyebrow"><i></i>Laporan</span>
       <h2 id="reportTitle">Report Tahunan</h2>
-      <p>Baca laporan tahunan MyFundAction: capaian program, cerita dari lapangan, dan laporan penggunaan donasi dalam satu dokumen.</p>
+      <p>Setiap titipan kebaikan menyimpan cerita yang layak dituturkan. Telusuri capaian program, jejak warga yang kembali berdaya, dan amanah donasi yang kami jaga dalam Laporan Tahunan MyFundAction.</p>
     </div>
     <a class="btn btn-gold" href="https://drive.google.com/drive/folders/1qi-62ff7y-rlFCevCKb-eixe5hMEletI?usp=sharing" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2.5h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 10.5h17"/></svg>
@@ -531,7 +544,7 @@ select:focus-visible{outline:none;border-color:var(--gold-deep);box-shadow:0 0 0
   </section>
 
   <footer class="foot">
-    Sumber: tab Dashboard (rekap) serta rincian tab MFA dan Palestina &amp; Disaster pada spreadsheet MyFundAction &mdash; data per <span data-asof>18 Desember 2026</span>. 1 KK dihitung 5 jiwa. Semua angka dan grafik mengikuti filter yang dipilih. Data pribadi penerima manfaat, tautan dokumentasi, dan nama PIC tidak ditampilkan.
+    Sumber: tab Dashboard (rekap), tab DATA (daftar pilar), serta rincian tab MFA - Indonesia dan Islamic World pada spreadsheet MyFundAction &mdash; data per <span data-asof>27 Desember 2026</span>. 1 KK dihitung 5 jiwa. Semua angka dan grafik mengikuti filter yang dipilih. Data pribadi penerima manfaat, tautan dokumentasi, dan nama PIC tidak ditampilkan.
   </footer>
 </main>
 
@@ -541,69 +554,75 @@ select:focus-visible{outline:none;border-color:var(--gold-deep);box-shadow:0 0 0
 (function(){
 'use strict';
 
-/* Rekap tab "DASHBOARD" pada spreadsheet sumber MyFundAction (data per 18 Desember 2026). */
+/* Rekap tab "DASHBOARD" pada spreadsheet sumber MyFundAction (data per 27 Desember 2026). */
 const SNAP = {
-  asOf: '18 Desember 2026',
+  asOf: '27 Desember 2026',
   tahun: '2026',
   years: ['2026'],
-  totals: { keg:155, global:54389, nasional:19309, relawan:998, pilar:8, provinsi:7, negara:3 },
+  totals: { keg:173, global:139442, nasional:20907, relawan:1002, pilar:14, provinsi:9, negara:3 },
   pilar: [
-    ['Dunia Islam',35080,'#E0A100',36],
-    ['Emergency',5018,'#D14B3D',28],
-    ['Education',4484,'#5E8C3A',26],
-    ['Food',4259,'#E8862E',28],
-    ['Water',1804,'#2F8F86',13],
-    ['Zakat',1176,'#A56A2A',10],
-    ['Health',963,'#B5466A',8],
-    ['Economic',520,'#6B5B95',5]
+    ['Water & Clean Water Access',102030,'#2F8F86',24],
+    ['Daily Needs & Food Assistance',19555,'#E8862E',32],
+    ['Operasi Makan Gratis',3873,'#D14B3D',24],
+    ['Ekspedisi 100 Kubah',3690,'#E0A100',16],
+    ['WASH',2976,'#5E8C3A',18],
+    ['Lentera Indonesia',1410,'#6B5B95',12],
+    ['UMKM Berkembang',1350,'#B5466A',8],
+    ['Lingkungan',1319,'#3F7F5B',5],
+    ['Health',961,'#B23A48',11],
+    ['Education & Child Development',950,'#3D6FB6',4]
   ],
   relawan: [
-    ['Education',276,'#5E8C3A'],
-    ['Food',197,'#E8862E'],
-    ['Dunia Islam',190,'#E0A100'],
-    ['Emergency',133,'#D14B3D'],
-    ['Water',112,'#2F8F86'],
-    ['Health',41,'#B5466A'],
-    ['Zakat',32,'#A56A2A'],
-    ['Economic',13,'#6B5B95']
+    ['Ekspedisi 100 Kubah',186,'#E0A100'],
+    ['WASH',159,'#5E8C3A'],
+    ['Operasi Makan Gratis',141,'#D14B3D'],
+    ['Lentera Indonesia',118,'#6B5B95'],
+    ['Daily Needs & Food Assistance',116,'#E8862E'],
+    ['Water & Clean Water Access',107,'#2F8F86'],
+    ['Health',44,'#B23A48'],
+    ['Box of Happiness',43,'#A56A2A'],
+    ['Lingkungan',40,'#3F7F5B'],
+    ['UMKM Berkembang',23,'#B5466A']
   ],
   provinsi: [
-    ['Jawa Barat',5326,36,331,-6.75,107.6],
+    ['Jawa Barat',5383,37,336,-6.75,107.6],
+    ['Nusa Tenggara Timur',4147,24,111,-8.65,121.1],
     ['DKI Jakarta',3837,30,145,-6.18,106.83],
+    ['Kalimantan Selatan',3030,7,42,-3.09,115.28],
     ['Banten',2393,9,100,-6.4,106.1],
-    ['Nusa Tenggara Timur',2079,10,86,-8.65,121.1],
     ['Nanggroe Aceh Darussalam',1210,5,32,4.6,96.9],
-    ['Papua Barat Daya',410,4,32,-0.9,131.3],
-    ['Nusa Tenggara Barat',320,2,8,-8.6,116.3]
+    ['Papua Barat Daya',365,3,28,-0.9,131.3],
+    ['Nusa Tenggara Barat',320,2,8,-8.6,116.3],
+    ['Jawa Timur',5,1,3,-7.54,112.24]
   ],
   program: [
-    ['Dunia islam - Water tank',19500],
-    ['Dunia islam - Hot Meals',7500],
-    ['Dunia islam - BOH/Paket Pangan',7000],
-    ['Pendidikan - 100 Domes Musolah',3720],
-    ['Food - OMG (Operasi Makan Gratis)',3673],
-    ['Emergency - water',2020],
-    ['Emergency Respon',1450],
-    ['Lingkungan',1152],
-    ['WASH - Sumur Bor',1145],
-    ['Dunia islam - paket nutrisi',1065]
+    ['Water Tank',102030],
+    ['Hot Meals',9625],
+    ['BOH',8555],
+    ['Operasi Makan Gratis (OMG)',3873],
+    ['Ekspedisi 100 Kubah',3690],
+    ['Lentera Indonesia',1410],
+    ['Dapur Pangan Lokal',1375],
+    ['LapakMandiri',1350],
+    ['1 Pohon 1 Harapan',1319],
+    ['Water Filter',1239]
   ],
   kriteria: [
+    ['Penyintas Bencana',91802],
     ['Dhuafa',35886],
-    ['Prasejahtera',9243],
-    ['Penyintas Bencana',6818],
+    ['Prasejahtera',9357],
     ['Lansia',570],
     ['Santri',400],
     ['Siswa',136],
-    ['Yatim',104],
+    ['Yatim',59],
     ['Marbot masjid',55],
     ["Da'i",39]
   ],
   monthly: [
-    ['Jan',1420,5,124],['Feb',270,3,9],['Mar',1210,11,28],['Apr',375,1,0],['Mei',606,7,40],['Jun',350,4,21],
-    ['Jul',16837,23,131],['Agu',11064,32,120],['Sep',1260,11,156],['Okt',12139,31,174],['Nov',6878,19,129],['Des',1980,8,66]
+    ['Jan',51920,11,124],['Feb',2225,10,9],['Mar',1710,12,28],['Apr',30375,2,0],['Mei',1106,8,40],['Jun',350,4,21],
+    ['Jul',16792,22,127],['Agu',12114,29,123],['Sep',1746,14,156],['Okt',12132,31,167],['Nov',6878,19,129],['Des',2094,11,78]
   ],
-  countries: [['Indonesia',19309],['Palestina',28700],['Mesir',6380]]
+  countries: [['Indonesia',20907],['Palestina',109700],['Mesir',8835]]
 };
 
 const $ = (s, r=document) => r.querySelector(s);
@@ -621,7 +640,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- filters (dihitung ulang dari baris rinci) ---------- */
 const F = { tahun:'', bulan:-1, pilar:'', prov:'', negara:'' };
 const MONTHS = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-let RAW = null;          /* baris rinci tab MFA + Palestina & Disaster */
+let RAW = null;          /* baris rinci tab MFA + Islamic World */
 let D = null;            /* tampilan untuk filter aktif */
 
 function snapView(){
@@ -638,8 +657,10 @@ function snapView(){
 }
 function summarize(rows, trendRows){
   const T = { keg:0, global:0, nasional:0, relawan:0, pilar:0, provinsi:0, negara:0 };
-  const pilarSet = new Set(), provSet = new Set(), ctrySet = new Set();
-  const pm = new Map(), pv = new Map(), ng = new Map(), pg = new Map(), kr = new Map();
+  const provSet = new Set(), ctrySet = new Set();
+  const pList = (RAW && RAW.pilarList && RAW.pilarList.length) ? RAW.pilarList : Object.keys(PILAR_COLOR);
+  const pm = new Map(pList.map(n => [n, { ben:0, keg:0, rel:0 }]));
+  const pv = new Map(), ng = new Map(), pg = new Map(), kr = new Map();
   const add = (m, k, w, ben, rel) => {
     if (!k) return;
     const a = m.get(k) || { ben:0, keg:0, rel:0 };
@@ -648,25 +669,28 @@ function summarize(rows, trendRows){
   for (const r of rows){
     T.keg += r.w; T.global += r.ben; T.relawan += r.rel;
     if (r.negara === 'Indonesia') T.nasional += r.ben;
-    if (r.pilar && r.pilar !== 'Lainnya') pilarSet.add(r.pilar);
     if (r.prov) provSet.add(r.prov);
     if (r.negara) ctrySet.add(r.negara);
-    add(pm, r.pilar, r.w, r.ben, r.rel);
+    const pk = pList.find(p => r.pilar && r.pilar.startsWith(p));
+    if (pk) add(pm, pk, r.w, r.ben, r.rel);
     add(pv, r.prov, r.w, r.ben, r.rel);
     add(ng, r.negara, r.w, r.ben, r.rel);
     add(pg, r.program, r.w, r.ben, 0);
     add(kr, r.kriteria, r.w, r.ben, 0);
   }
-  T.pilar = pilarSet.size; T.provinsi = provSet.size; T.negara = ctrySet.size;
+  T.pilar = [...pm.values()].filter(v => v.keg > 0).length;
+  T.provinsi = provSet.size; T.negara = ctrySet.size;
 
-  const pKeys = [...pm.keys()];
+  const pKeys = pList;
   const pilar = [...pm.entries()]
-    .filter(([n, v]) => n !== 'Lainnya' && v.ben > 0)
+    .filter(([n, v]) => v.ben > 0)
     .sort((a, b) => b[1].ben - a[1].ben)
+    .slice(0, 10)
     .map(([n, v]) => [n, v.ben, liveColor(n, pKeys.indexOf(n)), v.keg]);
   const relawan = [...pm.entries()]
-    .filter(([n, v]) => n !== 'Lainnya' && v.rel > 0)
+    .filter(([n, v]) => v.rel > 0)
     .sort((a, b) => b[1].rel - a[1].rel)
+    .slice(0, 10)
     .map(([n, v]) => [n, v.rel, liveColor(n, pKeys.indexOf(n))]);
   const provinsi = [...pv.entries()]
     .sort((a, b) => b[1].ben - a[1].ben)
@@ -697,7 +721,7 @@ function computeView(){
   if (!RAW) return snapView();
   const y = F.tahun ? +F.tahun : 0;
   const base = RAW.rows.filter(r => r.y === y
-    && (!F.pilar || r.pilar === F.pilar)
+    && (!F.pilar || r.pilar.startsWith(F.pilar))
     && (!F.prov || r.prov === F.prov)
     && (!F.negara || r.negara === F.negara));
   const rows = F.bulan >= 0 ? base.filter(r => r.m === F.bulan + 1) : base;
@@ -751,7 +775,7 @@ function setProv(name){
 function filterChoices(){
   if (!RAW){
     return {
-      pilar: SNAP.pilar.filter(p => p[1] > 0).map(p => p[0]),
+      pilar: Object.keys(PILAR_COLOR),
       prov: SNAP.provinsi.map(p => p[0]),
       negara: SNAP.countries.map(c => c[0])
     };
@@ -765,8 +789,14 @@ function filterChoices(){
     }
     return [...m.entries()];
   };
+  const pList = RAW.pilarList && RAW.pilarList.length ? RAW.pilarList : Object.keys(PILAR_COLOR);
+  const ps = new Map(pList.map(n => [n, 0]));
+  for (const r of RAW.rows){
+    const pk = pList.find(p => r.pilar && r.pilar.startsWith(p));
+    if (pk) ps.set(pk, ps.get(pk) + r.ben);
+  }
   return {
-    pilar: sum('pilar').sort((a, b) => b[1] - a[1]).map(x => x[0]),
+    pilar: [...ps.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0]),
     prov: sum('prov').sort((a, b) => b[1] - a[1]).map(x => x[0]),
     negara: sum('negara').sort((a, b) => (b[0] === 'Indonesia') - (a[0] === 'Indonesia') || b[1] - a[1]).map(x => x[0])
   };
@@ -834,8 +864,12 @@ function cellDate(cell){
 }
 /* ---------- live data (tab Dashboard) ---------- */
 const PILAR_COLOR = {
-  'Dunia Islam':'#E0A100','Emergency':'#D14B3D','Education':'#5E8C3A','Food':'#E8862E',
-  'Water':'#2F8F86','Zakat':'#A56A2A','Health':'#B5466A','Economic':'#6B5B95'
+  'Desa Berkarya':'#4C956C','Pemuda Bertumbuh':'#2E86AB','UMKM Berkembang':'#B5466A','Rumah Karya Kriya':'#8E5EA2',
+  'Inklusi Mandiri':'#C97B3D','Health':'#B23A48','WASH':'#5E8C3A','Lingkungan':'#3F7F5B',
+  'Operasi Makan Gratis':'#D14B3D','Box of Happiness':'#A56A2A','Ekspedisi 100 Kubah':'#E0A100','Lentera Indonesia':'#6B5B95',
+  'Quran for Peace':'#9C7A1F','Water & Clean Water Access':'#2F8F86','Education & Child Development':'#3D6FB6',
+  'Gaza Recovery & Reconstruction':'#7D5A50','Daily Needs & Food Assistance':'#E8862E',
+  'Medical & Disability Support':'#A6497A','Winter & Emergency Shelter Support':'#5B7DB1'
 };
 const PALETTE = ['#E8862E','#2F8F86','#B5466A','#6B5B95','#5E8C3A','#A56A2A','#D14B3D','#C9A227'];
 const liveColor = (name, i) => PILAR_COLOR[name] || PALETTE[i % PALETTE.length];
@@ -891,64 +925,107 @@ function readGrid(grid, at){
   }
   return { rows, total };
 }
+function parsePilarList(grid){
+  const at = findHeader(grid, 'Pilihan pilar');
+  if (!at) return null;
+  const [, c] = at;
+  const out = [];
+  for (let r = at[0] + 1; r < grid.length; r++){
+    const v = cTxt((grid[r] || [])[c]);
+    if (!v) break;
+    if (!/^semua$/i.test(v)) out.push(v);
+  }
+  return out.length ? out : null;
+}
+/* Tab DATA (gid 477338851): daftar resmi divisi -> pilar -> program. */
+function parseDataPillars(table){
+  if (!table) return null;
+  const grid = (table.rows || []).map(r => r.c || []);
+  let at = null;
+  for (let r = 0; r < grid.length && !at; r++){
+    const row = grid[r] || [];
+    for (let c = 0; c + 2 < row.length; c++){
+      if (cTxt(row[c]) === 'DIVISI' && cTxt(row[c + 1]) === 'PILAR' && cTxt(row[c + 2]) === 'PROGRAM'){ at = [r, c]; break; }
+    }
+  }
+  if (!at) return null;
+  const [r0, c0] = at;
+  const out = [];
+  let blanks = 0;
+  for (let r = r0 + 1; r < grid.length; r++){
+    const row = grid[r] || [];
+    if (cTxt(row[c0]) === 'DIVISI' && cTxt(row[c0 + 1]) === 'PILAR') break;
+    const pilar = cTxt(row[c0 + 1]).replace(/\s*\([^)]*\)\s*$/, '');
+    const program = cTxt(row[c0 + 2]);
+    if (!pilar && !program){
+      if (out.length && ++blanks > 2) break;
+      continue;
+    }
+    blanks = 0;
+    if (pilar && out.indexOf(pilar) < 0) out.push(pilar);
+  }
+  return out.length ? out : null;
+}
 function parseDashboard(table){
   if (!table) return null;
   const grid = (table.rows || []).map(r => r.c || []);
+  const data = {};
+  /* Tabel rekap lama (bila masih tampil di tab Dashboard) */
   const pilar = readGrid(grid, findHeader(grid, 'Pilar program'));
   const bulan = readGrid(grid, findHeader(grid, 'Bulan', t => /^(jan|feb|mar|apr|mei|jun|jul|agu|sep|okt|nov|des)/i.test(cTxt(t))));
   const prov = readGrid(grid, findHeader(grid, 'Provinsi'));
-  const negara = readGrid(grid, findHeader(grid, 'Negara'));
-  const kriteria = readGrid(grid, findHeader(grid, 'Kriteria'));
-  const program = readGrid(grid, findHeader(grid, 'Program'));
-  if (!pilar || !pilar.total || !bulan || !prov) return null;
-  const keep = ([name]) => !/^lainnya/i.test(name);
-  const data = {
-    keg: pilar.total.keg,
-    global: pilar.total.ben,
-    nasional: prov.total ? prov.total.ben : 0,
-    relawan: pilar.total.rel,
-    pilarRows: pilar.rows.filter(keep),
-    provRows: prov.rows.filter(keep),
-    negaraRows: (negara ? negara.rows : []).filter(keep),
-    bulanRows: bulan.rows,
-    programRows: (program ? program.rows : []).filter(keep).slice(0, 10),
-    kriteriaRows: (kriteria ? kriteria.rows : []).filter(keep)
-  };
-  if (!data.keg && !data.global) return null;
-  data.pilar = data.pilarRows.filter(r => r[1] > 0).length;
-  data.provinsi = data.provRows.length;
-  data.negara = data.negaraRows.length;
+  if (pilar && pilar.total && bulan && prov && (pilar.total.keg || pilar.total.ben)){
+    const negara = readGrid(grid, findHeader(grid, 'Negara'));
+    const kriteria = readGrid(grid, findHeader(grid, 'Kriteria'));
+    const program = readGrid(grid, findHeader(grid, 'Program'));
+    const keep = ([name]) => !/^lainnya/i.test(name);
+    data.keg = pilar.total.keg;
+    data.global = pilar.total.ben;
+    data.nasional = prov.total ? prov.total.ben : 0;
+    data.relawan = pilar.total.rel;
+    data.pilarRows = pilar.rows.filter(keep);
+    data.provRows = prov.rows.filter(keep);
+    data.negaraRows = (negara ? negara.rows : []).filter(keep);
+    data.bulanRows = bulan.rows;
+    data.programRows = (program ? program.rows : []).filter(keep).slice(0, 10);
+    data.kriteriaRows = (kriteria ? kriteria.rows : []).filter(keep);
+    data.pilar = data.pilarRows.filter(r => r[1] > 0).length;
+    data.provinsi = data.provRows.length;
+    data.negara = data.negaraRows.length;
+    data.live = true;
+  }
+  /* Metadata tab Dashboard: Tahun laporan, Data terbaru, Pilihan pilar */
+  let autoAsOf = '', manualAsOf = '';
   for (let r = 0; r < grid.length; r++){
     const row = grid[r] || [];
     for (let c = 0; c < row.length; c++){
       const label = cTxt(row[c]);
       if (!label) continue;
-      if (!data.asOf && /^tanggal data otomatis$/i.test(label)){
+      if (/^(data terbaru|tanggal data otomatis)$/i.test(label)){
         const d = cellDate(row[c + 1]);
-        if (d) data.asOf = fmtAsOf(d);
+        if (d){
+          if (/otomatis/i.test(label)) autoAsOf = fmtAsOf(d);
+          else if (!manualAsOf) manualAsOf = fmtAsOf(d);
+        }
       }
-      if (!data.tahun && /^tahun data terbaru$/i.test(label)){
+      if (!data.tahun && /^(tahun laporan|tahun data terbaru)$/i.test(label)){
         const t = cNum(row[c + 1]);
         if (t >= 2000 && t <= 2100) data.tahun = String(t);
       }
     }
   }
-  if (!data.asOf) data.asOf = SNAP.asOf;
-  if (!data.tahun) data.tahun = (data.asOf.match(/\d{4}/) || [SNAP.tahun])[0];
+  data.asOf = autoAsOf || manualAsOf || data.asOf;
+  data.pilarList = parsePilarList(grid);
+  if (!data.live && !data.asOf && !data.tahun && !data.pilarList) return null;
   return data;
 }
-/* ---------- live data: baris rinci tab MFA + Palestina & Disaster ---------- */
+/* ---------- live data: baris rinci tab MFA - Indonesia + Islamic World ---------- */
 const SHEET = '1ZKSnYvyTHJoxGEMqOOwfSo9qP2fclMUs_q7cCOMSm-U';
 const RAW_COLS = {
-  mfa: { pilar:3, program:4, prov:10, negara:11, kriteria:17, ben:20, rel:21 },
-  pal: { pilar:3, program:4, prov:-1, negara:7, kriteria:11, ben:14, rel:15 }
+  mfa: { pilar:3, program:4, prov:11, negara:12, kriteria:18, ben:21, rel:22 },
+  pal: { pilar:3, program:4, prov:-1, negara:8, kriteria:12, ben:15, rel:16 }
 };
 const normTxt = c => cTxt(c).replace(/\s+/g, ' ');
-function normPilar(s){
-  if (/^emergency/i.test(s)) return 'Emergency';
-  if (/^lingkungan/i.test(s)) return 'Lainnya';
-  return s;
-}
 function rowYMD(cell){
   if (!cell) return null;
   const raw = cell.v ?? cell.f;
@@ -972,7 +1049,7 @@ function buildRows(table, cfg){
     const negara = normTxt(c[cfg.negara]) || 'Indonesia';
     out.push({
       y: ymd[0], m: ymd[1], d: ymd[2],
-      pilar: normPilar(pilarRaw),
+      pilar: pilarRaw,
       program: normTxt(c[cfg.program]) || 'Lainnya',
       prov: cfg.prov >= 0 && negara === 'Indonesia' ? normTxt(c[cfg.prov]) : '',
       negara,
@@ -984,19 +1061,22 @@ function buildRows(table, cfg){
   }
   return out;
 }
+function latestRowAsOf(rows){
+  let best = null;
+  for (const r of rows){
+    if (!best || r.y > best.y || (r.y === best.y && (r.m > best.m || (r.m === best.m && r.d > best.d)))) best = r;
+  }
+  return best ? `${String(best.d).padStart(2, '0')} ${BULAN_ID[best.m - 1]} ${best.y}` : '';
+}
 function applyRaw(rows, meta){
-  RAW = { rows };
+  RAW = { rows, pilarList: (meta && meta.pilarList) || null };
   const years = [...new Set(rows.map(r => r.y))].sort((a, b) => b - a);
   SNAP.years = years.map(String);
   SNAP.tahun = meta && meta.tahun && years.indexOf(+meta.tahun) >= 0 ? meta.tahun : String(years[0] || new Date().getFullYear());
-  if (meta && meta.asOf) setAsOf(meta.asOf);
-  else {
-    let best = null;
-    for (const r of rows){
-      if (!best || r.y > best.y || (r.y === best.y && (r.m > best.m || (r.m === best.m && r.d > best.d)))) best = r;
-    }
-    if (best) setAsOf(`${String(best.d).padStart(2, '0')} ${BULAN_ID[best.m - 1]} ${best.y}`);
-  }
+  const latest = latestRowAsOf(rows);
+  if (latest) setAsOf(latest);
+  else if (meta && meta.asOf) setAsOf(meta.asOf);
+  else setAsOf(SNAP.asOf);
   $$('[data-year]').forEach(el => el.textContent = SNAP.tahun);
   F.tahun = SNAP.tahun; F.bulan = -1; F.pilar = ''; F.prov = ''; F.negara = '';
   initFilters();
@@ -1015,11 +1095,11 @@ function applyLive(d){
   SNAP.kriteria = d.kriteriaRows.map(([name, ben]) => [name, ben]);
   SNAP.monthly = d.bulanRows.map(([label, ben, keg, rel]) => [label, ben, keg, rel]);
   SNAP.countries = d.negaraRows.map(([name, ben]) => [name, ben]);
-  SNAP.tahun = d.tahun;
-  SNAP.years = [d.tahun];
-  setAsOf(d.asOf);
-  $$('[data-year]').forEach(el => el.textContent = d.tahun);
-  F.tahun = d.tahun; F.bulan = -1; F.pilar = ''; F.prov = ''; F.negara = '';
+  SNAP.tahun = d.tahun || SNAP.tahun;
+  SNAP.years = [SNAP.tahun];
+  setAsOf(d.asOf || SNAP.asOf);
+  $$('[data-year]').forEach(el => el.textContent = SNAP.tahun);
+  F.tahun = SNAP.tahun; F.bulan = -1; F.pilar = ''; F.prov = ''; F.negara = '';
   initFilters();
   refresh();
 }
@@ -1027,7 +1107,7 @@ let liveTried = false;
 function loadLive(){
   if (liveTried) return;
   liveTried = true;
-  let pending = 3, meta = null, mfa = null, pal = null, finished = false;
+  let pending = 4, meta = null, mfa = null, pal = null, dataList = null, finished = false;
   const scripts = [];
   const finish = () => {
     if (finished) return;
@@ -1037,8 +1117,12 @@ function loadLive(){
     if (mfa && pal){
       try { rows = buildRows(mfa, RAW_COLS.mfa).concat(buildRows(pal, RAW_COLS.pal)); } catch(e) { rows = null; }
     }
-    if (rows && rows.length) applyRaw(rows, meta);
-    else if (meta) applyLive(meta);
+    if (rows && rows.length){
+      const m = Object.assign({}, meta || {});
+      if (dataList && dataList.length) m.pilarList = dataList;
+      applyRaw(rows, m);
+    }
+    else if (meta && meta.live) applyLive(meta);
   };
   const load = (url, name, take) => {
     const s = document.createElement('script');
@@ -1060,8 +1144,9 @@ function loadLive(){
   const base = `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=responseHandler:`;
   const tail = `&headers=0&_=${Date.now()}`;
   load(base + `__dash&gid=1551799637${tail}`, '__dash', t => { meta = t ? parseDashboard(t) : null; });
-  load(base + `__mfa&sheet=${encodeURIComponent('MFA')}${tail}`, '__mfa', t => { mfa = t || null; });
-  load(base + `__pal&sheet=${encodeURIComponent('Palestina & Disaster')}${tail}`, '__pal', t => { pal = t || null; });
+  load(base + `__data&gid=477338851${tail}`, '__data', t => { dataList = t ? parseDataPillars(t) : null; });
+  load(base + `__mfa&sheet=${encodeURIComponent('MFA - Indonesia')}${tail}`, '__mfa', t => { mfa = t || null; });
+  load(base + `__pal&sheet=${encodeURIComponent('Islamic World')}${tail}`, '__pal', t => { pal = t || null; });
   setTimeout(finish, 12000);
 }
 
